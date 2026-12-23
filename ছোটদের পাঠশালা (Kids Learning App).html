@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ছোটদের পাঠশালা - শিশুদের বাংলা ও ইংরেজি শেখার অ্যাপ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #FFFBEB 0%, #E0F2FE 50%, #FCE7F3 100%);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .kid-btn {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+        }
+        .kid-btn:hover {
+            transform: translateY(-2px);
+        }
+        .kid-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.86); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .float-anim {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            50% { transform: translateX(7px); }
+            75% { transform: translateX(-7px); }
+        }
+        .shake-anim {
+            animation: shakeAnim 0.35s ease-in-out;
+        }
+        @keyframes pulseWave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1.25); }
+        }
+        .voice-bar {
+            display: inline-block;
+            width: 3px;
+            height: 14px;
+            background: #10B981;
+            border-radius: 99px;
+            animation: pulseWave 0.65s ease-in-out infinite;
+        }
+        .voice-bar:nth-child(2) { animation-delay: 0.15s; }
+        .voice-bar:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes floatDelta {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -28px) scale(1.15); }
+        }
+        .star-delta {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 800;
+            font-size: 0.95rem;
+            pointer-events: none;
+            animation: floatDelta 0.9s ease-out forwards;
+            white-space: nowrap;
+        }
+        .rhyme-line-active {
+            background-color: #FEF3C7 !important;
+            border-color: #F59E0B !important;
+            color: #B45309 !important;
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+        }
+        .theatre-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 60 !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            max-width: 100% !important;
+            height: 100vh !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            background: #0F172A !important;
+            color: #FFFFFF !important;
+            padding: 14px !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-amber-300 shadow-sm px-3 py-2.5">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand -->
+            <div id="brandHomeBtn" class="flex items-center gap-2.5 cursor-pointer">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl shadow-md -rotate-3">
+                    🎒
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-orange-600 leading-none">ছোটদের পাঠশালা</h1>
+                    <p class="text-xs font-bold text-teal-600 mt-0.5">আনন্দে শেখার ডিজিটাল স্কুল</p>
+                </div>
+            </div>
+
+            <!-- Controls & Badges -->
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <!-- Profile Pill -->
+                <button type="button" id="profileEditBtn" class="bg-orange-50 border-2 border-orange-300 text-orange-800 px-2.5 py-1 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 hover:bg-orange-100">
+                    <span id="headerAvatar" class="w-6 h-6 rounded-full bg-white border border-amber-400 flex items-center justify-center text-sm">🐰</span>
+                    <span id="headerStudentName">সোনামণি</span>
+                    <span>✏️</span>
+                </button>
+
+                <!-- Star Counter -->
+                <div id="starBadgeContainer" class="relative bg-amber-100 border-2 border-amber-400 px-3 py-1 rounded-full flex items-center gap-1 font-extrabold text-amber-800 text-sm sm:text-base cursor-pointer">
+                    <span>⭐</span>
+                    <span id="starCount">0</span>
+                </div>
+
+                <!-- Music Box Toggle Button -->
+                <button type="button" id="musicToggleBtn" class="kid-btn bg-amber-100 border-2 border-amber-400 text-amber-900 px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1" title="ব্যাকগ্রাউন্ড মিউজিক চালু/বন্ধ">
+                    <span>🎵</span>
+                    <span>মিউজিক চালু</span>
+                </button>
+
+                <!-- Voice Test Button -->
+                <button type="button" id="voiceTestBtn" class="kid-btn bg-emerald-100 border-2 border-emerald-400 text-emerald-800 px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                    <span>🔊</span>
+                    <span>ভয়েস টেস্ট</span>
+                </button>
+
+                <!-- Master Speech Toggle -->
+                <button type="button" id="soundToggleBtn" class="kid-btn bg-sky-100 border-2 border-sky-400 text-sky-800 px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1" title="বাংলা কথা চালু/বন্ধ">
+                    <span>🗣️</span>
+                    <span>কথা চালু</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Horizontal Navigation Tabs -->
+        <nav id="topNavTabs" class="max-w-5xl mx-auto mt-2.5 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-tab="home" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-orange-600 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold text-sm shadow-sm">🏠 হোম</button>
+            <button type="button" data-tab="bengali" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">অ বাংলা বর্ণমালা</button>
+            <button type="button" data-tab="english" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">ABC ইংরেজি</button>
+            <button type="button" data-tab="numbers" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">১২৩ সংখ্যা ও গণনা</button>
+            <button type="button" data-tab="colors" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">🎨 রং ও আকার</button>
+            <button type="button" data-tab="rhymes" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">🎶 ছড়ার আসর</button>
+            <button type="button" data-tab="cartoons" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">🎬 কার্টুন অ্যানিমেশন</button>
+            <button type="button" data-tab="drawing" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">✏️ আঁকা ও লেখা</button>
+            <button type="button" data-tab="quiz" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">🏆 মজার কুইজ</button>
+            <button type="button" data-tab="shop" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">🎁 পুরস্কার ও শংসাপত্র</button>
+            <button type="button" data-tab="support" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm">📞 কাস্টমার কেয়ার</button>
+        </nav>
+
+        <!-- Single Bengali Voice Engine Status Indicator -->
+        <div id="voiceStatusPill" class="max-w-5xl mx-auto mt-2 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-full px-3 py-1 text-xs font-bold flex items-center justify-center gap-2">
+            <span id="speakingWave" class="hidden items-center gap-0.5">
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+            </span>
+            <span id="voiceStatusText">🗣️ একক বাংলা কণ্ঠস্বর প্রস্তুত</span>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main id="appContainer" class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-4 pt-4 pb-24"></main>
+
+    <!-- Full-Screen Flashcard Modal for Letters (Bangla & English) & Numbers -->
+    <div id="fullscreenFlashcard" class="fixed inset-0 z-50 hidden flex-col justify-between p-4 bg-gradient-to-br from-amber-50 via-sky-50 to-pink-50" aria-modal="true" role="dialog">
+        <div class="max-w-3xl w-full mx-auto flex items-center justify-between gap-3">
+            <div id="fsCounterPill" class="bg-white border-2 border-amber-400 text-amber-800 px-4 py-1.5 rounded-full font-extrabold text-base sm:text-lg shadow">
+                ১ / ১১
+            </div>
+            <button type="button" id="fsCloseBtn" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-red-500 to-rose-600 text-white border-4 border-white text-2xl font-extrabold shadow-lg flex items-center justify-center active:scale-90 transition" title="বন্ধ করো">
+                ✕
+            </button>
+        </div>
+
+        <div id="fsCenterCard" class="flex-1 max-w-2xl w-full mx-auto my-3 bg-white/95 border-4 border-amber-400 rounded-3xl p-5 flex flex-col items-center justify-center text-center shadow-xl overflow-y-auto pop-in">
+            <div id="fsFlashcardContent" class="w-full"></div>
+            <button type="button" id="fsSpeakBtn" class="kid-btn mt-5 px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold text-lg sm:text-xl flex items-center gap-2">
+                <span>🔊</span>
+                <span>আবার শোনো</span>
+            </button>
+        </div>
+
+        <div class="max-w-2xl w-full mx-auto flex items-center justify-between gap-3">
+            <button type="button" id="fsPrevBtn" class="kid-btn flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-lg sm:text-xl flex items-center justify-center gap-2">
+                <span>⬅️</span>
+                <span>পূর্ববর্তী</span>
+            </button>
+            <button type="button" id="fsNextBtn" class="kid-btn flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-extrabold text-lg sm:text-xl flex items-center justify-center gap-2">
+                <span>পরবর্তী</span>
+                <span>➡️</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Spotlight Modal (Colors, Shapes, Certificate) -->
+    <div id="spotlightModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+        <div id="modalCard" class="bg-white w-full max-w-md rounded-3xl border-4 border-amber-400 p-6 text-center relative shadow-2xl max-h-[90vh] overflow-y-auto pop-in">
+            <button type="button" id="spotlightCloseBtn" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-red-500 text-white border-2 border-white font-extrabold text-lg shadow">✕</button>
+            <div id="modalContent"></div>
+            <button type="button" id="modalSpeakBtn" class="kid-btn mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold text-lg flex items-center justify-center gap-2">
+                <span>🗣️</span>
+                <span>আবার শোনো</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- First-Time Student & Father Name Modal -->
+    <div id="profileOnboardingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div id="onboardingCard" class="bg-gradient-to-b from-white to-amber-50 w-full max-w-md rounded-3xl border-4 border-orange-500 p-6 text-center relative shadow-2xl pop-in">
+            <button type="button" id="closeOnboardingBtn" class="hidden absolute top-3 right-3 w-10 h-10 rounded-full bg-red-500 text-white border-2 border-white font-extrabold text-lg shadow">✕</button>
+            <div class="text-5xl mb-1 float-anim">🎒✨</div>
+            <h2 class="text-2xl font-extrabold text-orange-600">ছোটদের পাঠশালায় স্বাগতম!</h2>
+            <p class="text-sm text-slate-600 font-semibold mt-1 mb-4">
+                তোমার নাম ও বাবার নাম লেখো—যা তোমার চ্যাম্পিয়ন শংসাপত্রে লেখা থাকবে 📜
+            </p>
+
+            <div class="text-left mb-3">
+                <label for="inputStudentName" class="block text-sm font-extrabold text-slate-800 mb-1">👦 ছাত্র / ছাত্রীর নাম</label>
+                <input type="text" id="inputStudentName" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-amber-300 focus:border-orange-500 outline-none font-bold text-slate-900 bg-white" placeholder="যেমন: আয়ান মণ্ডল" autocomplete="off">
+            </div>
+
+            <div class="text-left mb-3">
+                <label for="inputFatherName" class="block text-sm font-extrabold text-slate-800 mb-1">👨 বাবার নাম</label>
+                <input type="text" id="inputFatherName" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-amber-300 focus:border-orange-500 outline-none font-bold text-slate-900 bg-white" placeholder="যেমন: রিজু মণ্ডল" autocomplete="off">
+            </div>
+
+            <div id="onboardingErrorMsg" class="text-rose-600 text-xs font-extrabold min-h-[20px] mb-2"></div>
+
+            <button type="button" id="submitProfileBtn" class="kid-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-orange-600 text-white font-extrabold text-lg flex items-center justify-center gap-2">
+                <span>🚀</span>
+                <span>পড়াশোনা শুরু করি</span>
+            </button>
+
+            <button type="button" id="skipProfileBtn" class="mt-2.5 w-full py-2.5 rounded-2xl bg-slate-100 border-2 border-slate-300 text-slate-600 font-bold text-sm">
+                ⏭️ পরে লিখবো (এখনই শুরু করো)
+            </button>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Footer -->
+    <footer class="text-center text-slate-500 text-xs sm:text-sm font-semibold py-4 px-3">
+        ছোটদের আনন্দের সাথে শেখার ডিজিটাল পাঠশালা 🌈✨ •
+        <button type="button" id="footerSupportBtn" class="text-blue-700 font-extrabold underline ml-1">📞 কাস্টমার কেয়ার ও সহায়তা</button>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. SAFE LOCAL STORAGE & APPLICATION STATE
+           ========================================================================== */
+        const memStore = Object.create(null);
+        function getStore(key, fallback) {
+            try {
+                const v = window.localStorage.getItem(key);
+                if (v !== null) return v;
+            } catch (e) {}
+            return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+        }
+        function setStore(key, val) {
+            const s = String(val);
+            memStore[key] = s;
+            try { window.localStorage.setItem(key, s); } catch (e) {}
+        }
+
+        let currentSection = 'home';
+        let bengaliTab = 'swaraborno';
+        let starsEarned = Math.max(0, parseInt(getStore('cp_stars', '0'), 10) || 0);
+        let isSoundEnabled = true;
+        let isMusicEnabled = getStore('cp_bgm', 'true') === 'true';
+        let profileDismissed = getStore('cp_profile_done', 'false') === 'true';
+
+        let studentName = getStore('cp_student', '');
+        let fatherName = getStore('cp_father', '');
+        let equippedAvatar = getStore('cp_avatar', '🐰');
+        let itemsLearnedCounter = parseInt(getStore('cp_learned', '0'), 10) || 0;
+
+        let unlockedItems = ['avatar_rabbit'];
+        try {
+            const arr = JSON.parse(getStore('cp_unlocked_items', '["avatar_rabbit"]'));
+            if (Array.isArray(arr) && arr.length) unlockedItems = arr;
+        } catch (e) {}
+        if (!unlockedItems.includes('avatar_rabbit')) unlockedItems.push('avatar_rabbit');
+
+        let unlockedRhymes = ['rhyme_chand_mama', 'rhyme_hattimatim', 'rhyme_khokon'];
+        try {
+            const rArr = JSON.parse(getStore('cp_unlocked_rhymes', '["rhyme_chand_mama","rhyme_hattimatim","rhyme_khokon"]'));
+            if (Array.isArray(rArr) && rArr.length) unlockedRhymes = rArr;
+        } catch (e) {}
+
+        let unlockedCartoons = ['cartoon_rabbit_book', 'cartoon_hare_tortoise', 'cartoon_thirsty_crow'];
+        try {
+            const cArr = JSON.parse(getStore('cp_unlocked_cartoons', '["cartoon_rabbit_book","cartoon_hare_tortoise","cartoon_thirsty_crow"]'));
+            if (Array.isArray(cArr) && cArr.length) unlockedCartoons = cArr;
+        } catch (e) {}
+
+        let activeRhymeId = null;
+        let isRecitingRhyme = false;
+        let activeRhymeLineIdx = -1;
+
+        let activeCartoonId = null;
+        let cartoonPlayer = {
+            isPlaying: false,
+            isFullscreen: false,
+            sceneIdx: 0,
+            sceneStartTime: 0,
+            elapsedInScene: 0,
+            rafId: null,
+            rewardClaimedFor: {}
+        };
+
+        let fsState = {
+            isOpen: false,
+            type: 'bn',
+            index: 0,
+            touchStartX: 0
+        };
+
+        let canvasState = {
+            isDrawing: false,
+            color: '#EF4444',
+            size: 10,
+            isEraser: false,
+            isRainbow: false,
+            rainbowHue: 0,
+            activeSticker: '',
+            guideText: ''
+        };
+
+        let quizState = {
+            question: null,
+            options: [],
+            answered: false,
+            streak: 0,
+            roundCount: 0
+        };
+
+        function saveAppState() {
+            setStore('cp_stars', starsEarned);
+            setStore('cp_student', studentName);
+            setStore('cp_father', fatherName);
+            setStore('cp_avatar', equippedAvatar);
+            setStore('cp_learned', itemsLearnedCounter);
+            setStore('cp_unlocked_items', JSON.stringify(unlockedItems));
+            setStore('cp_unlocked_rhymes', JSON.stringify(unlockedRhymes));
+            setStore('cp_unlocked_cartoons', JSON.stringify(unlockedCartoons));
+            setStore('cp_profile_done', profileDismissed ? 'true' : 'false');
+        }
+
+        function updateHeaderUI() {
+            const starEl = document.getElementById('starCount');
+            const nameEl = document.getElementById('headerStudentName');
+            const avatarEl = document.getElementById('headerAvatar');
+            if (starEl) starEl.textContent = starsEarned;
+            if (nameEl) nameEl.textContent = studentName || 'সোনামণি';
+            if (avatarEl) avatarEl.textContent = equippedAvatar || '🐰';
+        }
+
+        function showStarDeltaBadge(delta) {
+            const box = document.getElementById('starBadgeContainer');
+            if (!box || delta === 0) return;
+            const span = document.createElement('span');
+            span.className = 'star-delta';
+            span.style.color = delta > 0 ? '#059669' : '#DC2626';
+            span.textContent = delta > 0 ? `+${delta} ⭐` : `${delta} ⭐`;
+            box.appendChild(span);
+            setTimeout(() => { if (span.parentNode) span.parentNode.removeChild(span); }, 950);
+        }
+
+        function addStars(amount) {
+            if (amount <= 0) return;
+            starsEarned += amount;
+            saveAppState();
+            updateHeaderUI();
+            showStarDeltaBadge(amount);
+        }
+
+        function deductStars(amount) {
+            if (amount <= 0) return 0;
+            const prev = starsEarned;
+            starsEarned = Math.max(0, starsEarned - amount);
+            const actualLost = prev - starsEarned;
+            saveAppState();
+            updateHeaderUI();
+            if (actualLost > 0) showStarDeltaBadge(-actualLost);
+            return actualLost;
+        }
+
+        function trackLearningStep() {
+            itemsLearnedCounter += 1;
+            if (itemsLearnedCounter % 6 === 0) {
+                addStars(1);
+                showBannerToast('দারুণ পড়াশোনা! +১ বোনাস স্টার ⭐');
+            }
+            saveAppState();
+        }
+
+        /* ==========================================================================
+           2. OFFLINE MUSIC-BOX BGM & SINGLE LOCKED BENGALI VOICE ENGINE
+           ========================================================================== */
+        let audioCtx = null;
+        let bgmMasterGain = null;
+        let bgmTimerId = null;
+        let bgmNoteIdx = 0;
+        const BGM_NORMAL_VOL = 0.04;
+        const BGM_DUCKED_VOL = 0.008;
+
+        const lullabyMelody = [
+            { f: 523.25, d: 0.35 }, { f: 523.25, d: 0.35 }, { f: 783.99, d: 0.35 }, { f: 783.99, d: 0.35 },
+            { f: 880.00, d: 0.35 }, { f: 880.00, d: 0.35 }, { f: 783.99, d: 0.65 },
+            { f: 698.46, d: 0.35 }, { f: 698.46, d: 0.35 }, { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.35 },
+            { f: 587.33, d: 0.35 }, { f: 587.33, d: 0.35 }, { f: 523.25, d: 0.70 }
+        ];
+
+        function ensureAudioContext() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                if (!audioCtx) {
+                    audioCtx = new AC();
+                    bgmMasterGain = audioCtx.createGain();
+                    bgmMasterGain.gain.value = (isMusicEnabled && isSoundEnabled) ? BGM_NORMAL_VOL : 0;
+                    bgmMasterGain.connect(audioCtx.destination);
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            } catch (e) {}
+            return audioCtx;
+        }
+
+        function setBgmVolume(vol) {
+            try {
+                if (audioCtx && bgmMasterGain) {
+                    bgmMasterGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.08);
+                }
+            } catch (e) {}
+        }
+
+        function startBgmLoop() {
+            if (bgmTimerId || !isMusicEnabled || !isSoundEnabled) return;
+            const ctx = ensureAudioContext();
+            if (!ctx) return;
+
+            function playNextNote() {
+                if (!isMusicEnabled || !isSoundEnabled) {
+                    bgmTimerId = null;
+                    return;
+                }
+                const note = lullabyMelody[bgmNoteIdx % lullabyMelody.length];
+                bgmNoteIdx++;
+                try {
+                    const osc = ctx.createOscillator();
+                    const noteGain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(note.f, ctx.currentTime);
+                    noteGain.gain.setValueAtTime(0.001, ctx.currentTime);
+                    noteGain.gain.exponentialRampToValueAtTime(0.9, ctx.currentTime + 0.03);
+                    noteGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + note.d);
+                    osc.connect(noteGain);
+                    noteGain.connect(bgmMasterGain);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + note.d + 0.03);
+                } catch (e) {}
+                bgmTimerId = setTimeout(playNextNote, note.d * 1000 + 80);
+            }
+            playNextNote();
+        }
+
+        function stopBgmLoop() {
+            if (bgmTimerId) {
+                clearTimeout(bgmTimerId);
+                bgmTimerId = null;
+            }
+            setBgmVolume(0);
+        }
+
+        function updateMusicBtnUI() {
+            const btn = document.getElementById('musicToggleBtn');
+            if (!btn) return;
+            if (isMusicEnabled && isSoundEnabled) {
+                btn.className = 'kid-btn bg-amber-100 border-2 border-amber-400 text-amber-900 px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1';
+                btn.innerHTML = '<span>🎵</span><span>মিউজিক চালু</span>';
+            } else {
+                btn.className = 'kid-btn bg-slate-100 border-2 border-slate-300 text-slate-600 px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1';
+                btn.innerHTML = '<span>🔇</span><span>মিউজিক বন্ধ</span>';
+            }
+        }
+
+        function toggleBgm() {
+            isMusicEnabled = !isMusicEnabled;
+            setStore('cp_bgm', isMusicEnabled ? 'true' : 'false');
+            updateMusicBtnUI();
+            if (isMusicEnabled && isSoundEnabled) {
+                ensureAudioContext();
+                setBgmVolume(BGM_NORMAL_VOL);
+                startBgmLoop();
+                showBannerToast('মিষ্টি ব্যাকগ্রাউন্ড মিউজিক চালু হয়েছে 🎵');
+            } else {
+                stopBgmLoop();
+                showBannerToast('মিউজিক বন্ধ করা হয়েছে 🔇');
+            }
+        }
+
+        function playPopTone(freq = 540) {
+            if (!isSoundEnabled) return;
+            const ctx = ensureAudioContext();
+            if (!ctx) return;
+            try {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.35, ctx.currentTime + 0.09);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.12);
+            } catch (e) {}
+        }
+
+        function playSuccessChime() {
+            if (!isSoundEnabled) return;
+            const ctx = ensureAudioContext();
+            if (!ctx) return;
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+                try {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    const t0 = ctx.currentTime + idx * 0.08;
+                    osc.frequency.setValueAtTime(f, t0);
+                    g.gain.setValueAtTime(0.09, t0);
+                    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.24);
+                } catch (e) {}
+            });
+        }
+
+        function playErrorTone() {
+            if (!isSoundEnabled) return;
+            const ctx = ensureAudioContext();
+            if (!ctx) return;
+            try {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(160, ctx.currentTime + 0.22);
+                g.gain.setValueAtTime(0.06, ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+                osc.connect(g);
+                g.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.25);
+            } catch (e) {}
+        }
+
+        /* --- Single Locked Bengali Speech Engine with Audio Fallback --- */
+        let lockedBengaliVoice = null;
+        let speechSessionCounter = 0;
+        let speechKeepAliveTimer = null;
+        let activeUtteranceRef = null;
+        let activeFallbackAudio = null;
+        let toastHideTimer = null;
+
+        function resolveSingleBengaliVoice() {
+            if (lockedBengaliVoice) return lockedBengaliVoice;
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+
+            const bnPreferred = voices.find(v => v.lang && /bn[-_]bd|bn[-_]in|bn/i.test(v.lang) && /natural|google|microsoft|female|kalpana|bashkar|tanishaa|nabanita/i.test(v.name));
+            const bnExact = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('bn'));
+            const bnName = voices.find(v => v.name && /bangla|bengali|বাংলা/i.test(v.name));
+            const hiFallback = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
+
+            lockedBengaliVoice = bnPreferred || bnExact || bnName || hiFallback || voices[0];
+            return lockedBengaliVoice;
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                resolveSingleBengaliVoice();
+            };
+        }
+
+        function setSpeakingVisualState(active, text) {
+            const wave = document.getElementById('speakingWave');
+            const statusText = document.getElementById('voiceStatusText');
+            if (wave) {
+                if (active) { wave.classList.remove('hidden'); wave.classList.add('inline-flex'); }
+                else { wave.classList.add('hidden'); wave.classList.remove('inline-flex'); }
+            }
+            if (statusText) {
+                statusText.textContent = active ? '🗣️ বাংলায় কথা বলা হচ্ছে...' : '🗣️ একক বাংলা কণ্ঠস্বর প্রস্তুত';
+            }
+        }
+
+        function showBannerToast(text) {
+            // Bottom speech subtitle toast disabled so spoken words never appear at the bottom
+        }
+
+        function haltCurrentSpeechOnly() {
+            if (speechKeepAliveTimer) {
+                clearInterval(speechKeepAliveTimer);
+                speechKeepAliveTimer = null;
+            }
+            activeUtteranceRef = null;
+            if (activeFallbackAudio) {
+                try {
+                    activeFallbackAudio.pause();
+                    activeFallbackAudio.src = '';
+                } catch (e) {}
+                activeFallbackAudio = null;
+            }
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            setSpeakingVisualState(false, '');
+        }
+
+        function stopAllVoicePlayback() {
+            speechSessionCounter += 1;
+            isRecitingRhyme = false;
+            activeRhymeLineIdx = -1;
+            haltCurrentSpeechOnly();
+            if (isMusicEnabled && isSoundEnabled) setBgmVolume(BGM_NORMAL_VOL);
+        }
+
+        function stopCartoonEngine() {
+            cartoonPlayer.isPlaying = false;
+            if (cartoonPlayer.rafId) {
+                cancelAnimationFrame(cartoonPlayer.rafId);
+                cartoonPlayer.rafId = null;
+            }
+        }
+
+        function playBengaliCloudFallback(cleanText, mySession, finishSpeech) {
+            try {
+                const encoded = encodeURIComponent(cleanText.slice(0, 180));
+                const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q=${encoded}`);
+                activeFallbackAudio = audio;
+                audio.onplay = () => {
+                    if (mySession === speechSessionCounter) setSpeakingVisualState(true, cleanText);
+                };
+                audio.onended = finishSpeech;
+                audio.onerror = finishSpeech;
+                audio.play().catch(finishSpeech);
+            } catch (e) {
+                finishSpeech();
+            }
+        }
+
+        function speakBengaliSingle(text, rate = 0.88, onDone = null, keepRhymeChain = false) {
+            const cleanText = String(text || '').trim();
+            if (!cleanText) {
+                if (onDone) onDone();
+                return;
+            }
+            showBannerToast(cleanText);
+
+            if (!isSoundEnabled) {
+                if (onDone) setTimeout(onDone, 900);
+                return;
+            }
+
+            if (!keepRhymeChain) {
+                isRecitingRhyme = false;
+            }
+
+            const mySession = ++speechSessionCounter;
+            haltCurrentSpeechOnly();
+            if (isMusicEnabled) setBgmVolume(BGM_DUCKED_VOL);
+
+            setTimeout(() => {
+                if (mySession !== speechSessionCounter) return;
+                let doneCalled = false;
+                const finishSpeech = () => {
+                    if (doneCalled) return;
+                    doneCalled = true;
+                    if (speechKeepAliveTimer) {
+                        clearInterval(speechKeepAliveTimer);
+                        speechKeepAliveTimer = null;
+                    }
+                    if (mySession === speechSessionCounter) {
+                        setSpeakingVisualState(false, '');
+                        if (isMusicEnabled && isSoundEnabled) setBgmVolume(BGM_NORMAL_VOL);
+                    }
+                    if (onDone) onDone();
+                };
+
+                if (!('speechSynthesis' in window)) {
+                    playBengaliCloudFallback(cleanText, mySession, finishSpeech);
+                    return;
+                }
+
+                try {
+                    const utter = new SpeechSynthesisUtterance(cleanText);
+                    activeUtteranceRef = utter;
+                    const chosenVoice = resolveSingleBengaliVoice();
+                    if (chosenVoice) {
+                        utter.voice = chosenVoice;
+                        utter.lang = chosenVoice.lang || 'bn-BD';
+                    } else {
+                        utter.lang = 'bn-BD';
+                    }
+                    utter.rate = rate;
+                    utter.pitch = 1.06;
+                    utter.volume = 1.0;
+
+                    let speechStarted = false;
+                    utter.onstart = () => {
+                        speechStarted = true;
+                        if (mySession === speechSessionCounter) {
+                            setSpeakingVisualState(true, cleanText);
+                        }
+                    };
+                    utter.onend = finishSpeech;
+                    utter.onerror = () => {
+                        if (!speechStarted && mySession === speechSessionCounter) {
+                            playBengaliCloudFallback(cleanText, mySession, finishSpeech);
+                        } else {
+                            finishSpeech();
+                        }
+                    };
+
+                    // Keep-alive heartbeat to prevent Chrome/Android speech cutoffs
+                    speechKeepAliveTimer = setInterval(() => {
+                        if (mySession !== speechSessionCounter) {
+                            clearInterval(speechKeepAliveTimer);
+                            return;
+                        }
+                        try {
+                            if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+                                window.speechSynthesis.pause();
+                                window.speechSynthesis.resume();
+                            }
+                        } catch (e) {}
+                    }, 4800);
+
+                    // Seamless Bengali fallback if browser TTS fails to fire
+                    setTimeout(() => {
+                        if (!speechStarted && !doneCalled && mySession === speechSessionCounter) {
+                            try { window.speechSynthesis.cancel(); } catch (e) {}
+                            playBengaliCloudFallback(cleanText, mySession, finishSpeech);
+                        }
+                    }, 950);
+
+                    const estimatedMs = Math.max(2400, cleanText.length * 100 + 1400);
+                    setTimeout(() => {
+                        if (!doneCalled && mySession === speechSessionCounter) {
+                            finishSpeech();
+                        }
+                    }, estimatedMs);
+
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {
+                    playBengaliCloudFallback(cleanText, mySession, finishSpeech);
+                }
+            }, 65);
+        }
+
+        function warmUpAudioAndVoice() {
+            ensureAudioContext();
+            resolveSingleBengaliVoice();
+            if (isMusicEnabled && isSoundEnabled && !bgmTimerId) {
+                startBgmLoop();
+            }
+        }
+
+        function toggleMasterSound() {
+            isSoundEnabled = !isSoundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            if (btn) {
+                if (isSoundEnabled) {
+                    btn.className = 'kid-btn bg-sky-100 border-2 border-sky-400 text-sky-800 px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1';
+                    btn.innerHTML = '<span>🗣️</span><span>কথা চালু</span>';
+                } else {
+                    btn.className = 'kid-btn bg-rose-100 border-2 border-rose-400 text-rose-800 px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1';
+                    btn.innerHTML = '<span>🔇</span><span>কথা বন্ধ</span>';
+                }
+            }
+            updateMusicBtnUI();
+            if (!isSoundEnabled) {
+                stopAllVoicePlayback();
+                stopBgmLoop();
+                showBannerToast('সব শব্দ ও কথা বন্ধ করা হয়েছে 🔇');
+            } else {
+                warmUpAudioAndVoice();
+                playPopTone(600);
+                speakBengaliSingle('কথা চালু হয়েছে! এসো পড়াশোনা করি');
+            }
+        }
+
+        function runVoiceTest() {
+            if (!isSoundEnabled) {
+                isSoundEnabled = true;
+                const btn = document.getElementById('soundToggleBtn');
+                if (btn) btn.innerHTML = '<span>🗣️</span><span>কথা চালু</span>';
+            }
+            warmUpAudioAndVoice();
+            playSuccessChime();
+            speakBengaliSingle(`নমস্কার ${studentName || 'সোনামণি'}! ছোটদের পাঠশালায় বাংলা কণ্ঠস্বর একদম ঠিকমতো কাজ করছে।`);
+        }
+
+        /* ==========================================================================
+           3. COMPLETE LEARNING DATASETS (BENGALI, ENGLISH, NUMBERS, COLORS, RHYMES, CARTOONS)
+           ========================================================================== */
+        const swarabornoData = [
+            { char: 'অ', word: 'অজগর', emoji: '🐍', speech: 'অ, অ-তে অজগর' },
+            { char: 'আ', word: 'আম', emoji: '🥭', speech: 'আ, আ-তে আম' },
+            { char: 'ই', word: 'ইঁদুর', emoji: '🐭', speech: 'ই, হ্রস্ব-ই-তে ইঁদুর' },
+            { char: 'ঈ', word: 'ঈগল', emoji: '🦅', speech: 'ঈ, দীর্ঘ-ঈ-তে ঈগল' },
+            { char: 'উ', word: 'উট', emoji: '🐫', speech: 'উ, হ্রস্ব-উ-তে উট' },
+            { char: 'ঊ', word: 'ঊষা', emoji: '🌅', speech: 'ঊ, দীর্ঘ-ঊ-তে ঊষা' },
+            { char: 'ঋ', word: 'ঋষি', emoji: '🧘', speech: 'ঋ, ঋ-তে ঋষি' },
+            { char: 'এ', word: 'একতারা', emoji: '🪕', speech: 'এ, এ-তে একতারা' },
+            { char: 'ঐ', word: 'ঐরাবত', emoji: '🐘', speech: 'ঐ, ঐ-তে ঐরাবত' },
+            { char: 'ও', word: 'ওলকপি', emoji: '🥬', speech: 'ও, ও-তে ওলকপি' },
+            { char: 'ঔ', word: 'ঔষধ', emoji: '💊', speech: 'ঔ, ঔ-তে ঔষধ' }
+        ];
+
+        const byanjonbornoData = [
+            { char: 'ক', word: 'কাকাতুয়া', emoji: '🦜', speech: 'ক, ক-তে কাকাতুয়া' },
+            { char: 'খ', word: 'খরগোশ', emoji: '🐰', speech: 'খ, খ-তে খরগোশ' },
+            { char: 'গ', word: 'গরু', emoji: '🐄', speech: 'গ, গ-তে গরু' },
+            { char: 'ঘ', word: 'ঘোড়া', emoji: '🐎', speech: 'ঘ, ঘ-তে ঘোড়া' },
+            { char: 'ঙ', word: 'ব্যাঙ', emoji: '🐸', speech: 'ঙ, ঙ-তে ব্যাঙ' },
+            { char: 'চ', word: 'চাঁদ', emoji: '🌙', speech: 'চ, চ-তে চাঁদ' },
+            { char: 'ছ', word: 'ছাতা', emoji: '☂️', speech: 'ছ, ছ-তে ছাতা' },
+            { char: 'জ', word: 'জাহাজ', emoji: '🚢', speech: 'জ, জ-তে জাহাজ' },
+            { char: 'ঝ', word: 'ঝিনুক', emoji: '🐚', speech: 'ঝ, ঝ-তে ঝিনুক' },
+            { char: 'ঞ', word: 'মিঞাও', emoji: '🐱', speech: 'ঞ, ঞ-তে মিঞাও বিড়াল' },
+            { char: 'ট', word: 'টিয়াপাখি', emoji: '🦜', speech: 'ট, ট-তে টিয়াপাখি' },
+            { char: 'ঠ', word: 'ঠেলাগাড়ি', emoji: '🛒', speech: 'ঠ, ঠ-তে ঠেলাগাড়ি' },
+            { char: 'ড', word: 'ডাব', emoji: '🥥', speech: 'ড, ড-তে ডাব' },
+            { char: 'ঢ', word: 'ঢোল', emoji: '🥁', speech: 'ঢ, ঢ-তে ঢোল' },
+            { char: 'ণ', word: 'হরিণ', emoji: '🦌', speech: 'ণ, মূর্ধন্য-ণ-তে হরিণ' },
+            { char: 'ত', word: 'তরমুজ', emoji: '🍉', speech: 'ত, ত-তে তরমুজ' },
+            { char: 'থ', word: 'থালা', emoji: '🍽️', speech: 'থ, থ-তে থালা' },
+            { char: 'দ', word: 'দোয়েল', emoji: '🐦', speech: 'দ, দ-তে দোয়েল পাখি' },
+            { char: 'ধ', word: 'ধান', emoji: '🌾', speech: 'ধ, ধ-তে ধান' },
+            { char: 'ন', word: 'নৌকা', emoji: '⛵', speech: 'ন, দন্ত্য-ন-তে নৌকা' },
+            { char: 'প', word: 'প্রজাপতি', emoji: '🦋', speech: 'প, প-তে প্রজাপতি' },
+            { char: 'ফ', word: 'ফুল', emoji: '🌸', speech: 'ফ, ফ-তে ফুল' },
+            { char: 'ব', word: 'বই', emoji: '📚', speech: 'ব, ব-তে বই' },
+            { char: 'ভ', word: 'ভাল্লুক', emoji: '🐻', speech: 'ভ, ভ-তে ভাল্লুক' },
+            { char: 'ম', word: 'মাছ', emoji: '🐟', speech: 'ম, ম-তে মাছ' },
+            { char: 'য', word: 'যব', emoji: '🌱', speech: 'য, অন্তঃস্থ-য-তে যব' },
+            { char: 'র', word: 'রাজহাঁস', emoji: '🦢', speech: 'র, র-তে রাজহাঁস' },
+            { char: 'ল', word: 'লেবু', emoji: '🍋', speech: 'ল, ল-তে লেবু' },
+            { char: 'শ', word: 'শাপলা', emoji: '🪷', speech: 'শ, তালব্য-শ-তে শাপলা' },
+            { char: 'ষ', word: 'ষাঁড়', emoji: '🐂', speech: 'ষ, মূর্ধন্য-ষ-তে ষাঁড়' },
+            { char: 'স', word: 'সিংহ', emoji: '🦁', speech: 'স, দন্ত্য-স-তে সিংহ' },
+            { char: 'হ', word: 'হাতি', emoji: '🐘', speech: 'হ, হ-তে হাতি' },
+            { char: 'ড়', word: 'ঘুড়ি', emoji: '🪁', speech: 'ড়, ড-এ শূন্য-ড়-তে ঘুড়ি' },
+            { char: 'ঢ়', word: 'আষাঢ়', emoji: '🌧️', speech: 'ঢ়, ঢ-এ শূন্য-ঢ়-তে আষাঢ়' },
+            { char: 'য়', word: 'পায়রা', emoji: '🕊️', speech: 'য়, অন্তঃস্থ-য়-তে পায়রা' },
+            { char: 'ৎ', word: 'উৎসব', emoji: '🎉', speech: 'ৎ, খণ্ড-ত-তে উৎসব' },
+            { char: 'ং', word: 'চিংড়ি', emoji: '🦐', speech: 'ং, অনুস্বার-তে চিংড়ি' },
+            { char: 'ঃ', word: 'দুঃখ', emoji: '😢', speech: 'ঃ, বিসর্গ' },
+            { char: 'ঁ', word: 'চাঁদ', emoji: '🌛', speech: 'ঁ, চন্দ্রবিন্দু-তে চাঁদ' }
+        ];
+
+        const englishAlphabetData = [
+            { char: 'A', word: 'Apple', bnWord: 'আপেল', emoji: '🍎', speech: 'এ ফর অ্যাপেল, মানে আপেল' },
+            { char: 'B', word: 'Ball', bnWord: 'বল', emoji: '⚽', speech: 'বি ফর বল, মানে খেলার বল' },
+            { char: 'C', word: 'Cat', bnWord: 'বিড়াল', emoji: '🐱', speech: 'সি ফর ক্যাট, মানে বিড়াল' },
+            { char: 'D', word: 'Dog', bnWord: 'কুকুর', emoji: '🐶', speech: 'ডি ফর ডগ, মানে কুকুর' },
+            { char: 'E', word: 'Elephant', bnWord: 'হাতি', emoji: '🐘', speech: 'ই ফর এলিফ্যান্ট, মানে হাতি' },
+            { char: 'F', word: 'Fish', bnWord: 'মাছ', emoji: '🐠', speech: 'এফ ফর ফিশ, মানে মাছ' },
+            { char: 'G', word: 'Grapes', bnWord: 'আঙুর', emoji: '🍇', speech: 'জি ফর গ্রেপস, মানে আঙুর' },
+            { char: 'H', word: 'House', bnWord: 'বাড়ি', emoji: '🏠', speech: 'এইচ ফর হাউস, মানে বাড়ি' },
+            { char: 'I', word: 'Ice Cream', bnWord: 'আইসক্রিম', emoji: '🍦', speech: 'আই ফর আইসক্রিম' },
+            { char: 'J', word: 'Jug', bnWord: 'জগ', emoji: '🏺', speech: 'জে ফর জগ, মানে জলের জগ' },
+            { char: 'K', word: 'Kite', bnWord: 'ঘুড়ি', emoji: '🪁', speech: 'কে ফর কাইট, মানে ঘুড়ি' },
+            { char: 'L', word: 'Lion', bnWord: 'সিংহ', emoji: '🦁', speech: 'এল ফর লায়ন, মানে সিংহ' },
+            { char: 'M', word: 'Mango', bnWord: 'আম', emoji: '🥭', speech: 'এম ফর ম্যাঙ্গো, মানে আম' },
+            { char: 'N', word: 'Nest', bnWord: 'পাখির বাসা', emoji: '🪺', speech: 'এন ফর নেস্ট, মানে পাখির বাসা' },
+            { char: 'O', word: 'Orange', bnWord: 'কমলালেবু', emoji: '🍊', speech: 'ও ফর অরেঞ্জ, মানে কমলালেবু' },
+            { char: 'P', word: 'Parrot', bnWord: 'টিয়াপাখি', emoji: '🦜', speech: 'পি ফর প্যারট, মানে টিয়াপাখি' },
+            { char: 'Q', word: 'Queen', bnWord: 'রানী', emoji: '👑', speech: 'কিউ ফর কুইন, মানে রানী' },
+            { char: 'R', word: 'Rabbit', bnWord: 'খরগোশ', emoji: '🐰', speech: 'আর ফর র‍্যাবিট, মানে খরগোশ' },
+            { char: 'S', word: 'Sun', bnWord: 'সূর্য', emoji: '☀️', speech: 'এস ফর সান, মানে সূর্য' },
+            { char: 'T', word: 'Tiger', bnWord: 'বাঘ', emoji: '🐯', speech: 'টি ফর টাইগার, মানে বাঘ' },
+            { char: 'U', word: 'Umbrella', bnWord: 'ছাতা', emoji: '☂️', speech: 'ইউ ফর আমব্রেলা, মানে ছাতা' },
+            { char: 'V', word: 'Van', bnWord: 'গাড়ি', emoji: '🚐', speech: 'ভি ফর ভ্যান, মানে গাড়ি' },
+            { char: 'W', word: 'Watch', bnWord: 'ঘড়ি', emoji: '⌚', speech: 'ডব্লিউ ফর ওয়াচ, মানে ঘড়ি' },
+            { char: 'X', word: 'Xylophone', bnWord: 'বাদ্যযন্ত্র', emoji: '🎹', speech: 'এক্স ফর জাইলোফোন, মানে বাদ্যযন্ত্র' },
+            { char: 'Y', word: 'Yak', bnWord: 'চমরী গাই', emoji: '🦬', speech: 'ওয়াই ফর ইয়াক, মানে চমরী গাই' },
+            { char: 'Z', word: 'Zebra', bnWord: 'জেব্রা', emoji: '🦓', speech: 'জেড ফর জেব্রা' }
+        ];
+
+        const numbersData = [
+            { num: 1, bn: '১', bnWord: 'এক', enWord: 'ওয়ান', emoji: '🍎' },
+            { num: 2, bn: '২', bnWord: 'দুই', enWord: 'টু', emoji: '🍌' },
+            { num: 3, bn: '৩', bnWord: 'তিন', enWord: 'থ্রি', emoji: '🍓' },
+            { num: 4, bn: '৪', bnWord: 'চার', enWord: 'ফোর', emoji: '🍊' },
+            { num: 5, bn: '৫', bnWord: 'পাঁচ', enWord: 'ফাইভ', emoji: '⭐' },
+            { num: 6, bn: '৬', bnWord: 'ছয়', enWord: 'সিক্স', emoji: '🎈' },
+            { num: 7, bn: '৭', bnWord: 'সাত', enWord: 'সেভেন', emoji: '🦋' },
+            { num: 8, bn: '৮', bnWord: 'আট', enWord: 'এইট', emoji: '🌸' },
+            { num: 9, bn: '৯', bnWord: 'নয়', enWord: 'নাইন', emoji: '🐟' },
+            { num: 10, bn: '১০', bnWord: 'দশ', enWord: 'টেন', emoji: '⚽' },
+            { num: 11, bn: '১১', bnWord: 'এগারো', enWord: 'ইলেভেন', emoji: '🍇' },
+            { num: 12, bn: '১২', bnWord: 'বারো', enWord: 'টুয়েলভ', emoji: '🐥' },
+            { num: 13, bn: '১৩', bnWord: 'তেরো', enWord: 'থার্টিন', emoji: '🍦' },
+            { num: 14, bn: '১৪', bnWord: 'চৌদ্দ', enWord: 'ফোর্টিন', emoji: '🚗' },
+            { num: 15, bn: '১৫', bnWord: 'পনেরো', enWord: 'ফিফটিন', emoji: '🍩' },
+            { num: 16, bn: '১৬', bnWord: 'ষোলো', enWord: 'সিক্সটিন', emoji: '🍉' },
+            { num: 17, bn: '১৭', bnWord: 'সতেরো', enWord: 'সেভেনটিন', emoji: '🧸' },
+            { num: 18, bn: '১৮', bnWord: 'আঠারো', enWord: 'এইটটিন', emoji: '🌺' },
+            { num: 19, bn: '১৯', bnWord: 'উনিশ', enWord: 'নাইনটিন', emoji: '🍭' },
+            { num: 20, bn: '২০', bnWord: 'বিশ', enWord: 'টুয়েন্টি', emoji: '💎' }
+        ];
+
+        const colorsData = [
+            { bn: 'লাল', en: 'Red', hex: '#EF4444', border: '#B91C1C', emoji: '🍎', darkText: false },
+            { bn: 'সবুজ', en: 'Green', hex: '#22C55E', border: '#15803D', emoji: '🌿', darkText: false },
+            { bn: 'নীল', en: 'Blue', hex: '#3B82F6', border: '#1D4ED8', emoji: '🐳', darkText: false },
+            { bn: 'হলুদ', en: 'Yellow', hex: '#FACC15', border: '#CA8A04', emoji: '🌻', darkText: true },
+            { bn: 'কমলা', en: 'Orange', hex: '#F97316', border: '#C2410C', emoji: '🍊', darkText: false },
+            { bn: 'বেগুনি', en: 'Purple', hex: '#A855F7', border: '#7E22CE', emoji: '🍇', darkText: false },
+            { bn: 'গোলাপি', en: 'Pink', hex: '#EC4899', border: '#BE185D', emoji: '🌸', darkText: false },
+            { bn: 'বাদামি', en: 'Brown', hex: '#92400E', border: '#78350F', emoji: '🍫', darkText: false },
+            { bn: 'কালো', en: 'Black', hex: '#1E293B', border: '#0F172A', emoji: '🐈‍⬛', darkText: false },
+            { bn: 'সাদা', en: 'White', hex: '#FFFFFF', border: '#CBD5E1', emoji: '🐇', darkText: true }
+        ];
+
+        const shapesData = [
+            { bn: 'বৃত্ত', en: 'Circle', example: 'চাঁদ ও বল', svg: '<svg viewBox="0 0 100 100" class="w-20 h-20"><circle cx="50" cy="50" r="40" fill="#FF5252"/></svg>' },
+            { bn: 'বর্গক্ষেত্র', en: 'Square', example: 'লুডোর ছক্কা', svg: '<svg viewBox="0 0 100 100" class="w-20 h-20"><rect x="15" y="15" width="70" height="70" rx="10" fill="#29B6F6"/></svg>' },
+            { bn: 'ত্রিভুজ', en: 'Triangle', example: 'সিঙ্গারা ও পাহাড়', svg: '<svg viewBox="0 0 100 100" class="w-20 h-20"><polygon points="50,12 90,85 10,85" fill="#FFCA28"/></svg>' },
+            { bn: 'আয়তক্ষেত্র', en: 'Rectangle', example: 'বই ও দরজা', svg: '<svg viewBox="0 0 120 90" class="w-24 h-20"><rect x="10" y="18" width="100" height="54" rx="8" fill="#66BB6A"/></svg>' },
+            { bn: 'তারা', en: 'Star', example: 'আকাশের তারা', svg: '<svg viewBox="0 0 100 100" class="w-20 h-20"><polygon points="50,8 63,36 94,40 71,61 77,92 50,76 23,92 29,61 6,40 37,36" fill="#AB47BC"/></svg>' },
+            { bn: 'হৃদয়', en: 'Heart', example: 'ভালোবাসার চিহ্ন', svg: '<svg viewBox="0 0 100 100" class="w-20 h-20"><path d="M50 86 C20 64, 6 44, 20 26 C31 13, 46 21, 50 32 C54 21, 69 13, 80 26 C94 44, 80 64, 50 86 Z" fill="#EC407A"/></svg>' }
+        ];
+
+        const bengaliRhymesData = [
+            {
+                id: 'rhyme_chand_mama',
+                title: 'আয় আয় চাঁদ মামা',
+                poet: 'প্রচলিত বাংলা ছড়া',
+                emoji: '🌙👶',
+                cost: 0,
+                lines: [
+                    'আয় আয় চাঁদ মামা টিপ দিয়ে যা,',
+                    'চাঁদের কপালে চাঁদ টিপ দিয়ে যা।',
+                    'ধান ভানলে কুঁড়ো দেবো,',
+                    'মাছ কাটলে মুড়ো দেবো,',
+                    'কালো গাইয়ের দুধ দেবো,',
+                    'দুধ খাবার বাটি দেবো,',
+                    'চাঁদের কপালে চাঁদ টিপ দিয়ে যা।'
+                ]
+            },
+            {
+                id: 'rhyme_hattimatim',
+                title: 'হাট্টিমাটিম টিম',
+                poet: 'রোকনুজ্জামান খান',
+                emoji: '🥚🐦',
+                cost: 0,
+                lines: [
+                    'হাট্টিমাটিম টিম,',
+                    'তারা মাঠে পাড়ে ডিম।',
+                    'তাদের খাড়া দুটো শিং,',
+                    'তারা হাট্টিমাটিম টিম!'
+                ]
+            },
+            {
+                id: 'rhyme_khokon',
+                title: 'খোকন খোকন ডাক পাড়ি',
+                poet: 'প্রচলিত বাংলা ছড়া',
+                emoji: '👦🏡',
+                cost: 0,
+                lines: [
+                    'খোকন খোকন ডাক পাড়ি,',
+                    'খোকন মোদের কার বাড়ি?',
+                    'আয় রে খোকন ঘরে আয়,',
+                    'দুধ মাখা ভাত কাকে খায়!'
+                ]
+            },
+            {
+                id: 'rhyme_kajla_didi',
+                title: 'কাজলা দিদি',
+                poet: 'যতীন্দ্রমোহন বাগচী',
+                emoji: '🌸🌙',
+                cost: 5,
+                lines: [
+                    'বাঁশ বাগানের মাথার ওপর চাঁদ উঠেছে ওই,',
+                    'মাগো আমার শোলক বলা কাজলা দিদি কই?',
+                    'পুকুর ধারে নেবুর তলে থোকায় থোকায় জোনাক জ্বলে,',
+                    'ফুলের গন্ধে ঘুম আসে না একলা জেগে রই,',
+                    'মাগো আমার কোলের কাছে কাজলা দিদি কই?'
+                ]
+            },
+            {
+                id: 'rhyme_noton_noton',
+                title: 'নোটন নোটন পায়রাগুলি',
+                poet: 'প্রচলিত বাংলা ছড়া',
+                emoji: '🕊️⛵',
+                cost: 8,
+                lines: [
+                    'নোটন নোটন পায়রাগুলি ঝোটন বেঁধেছে,',
+                    'ওপারেতে ছেলেমেয়ে নাইতে নেমেছে।',
+                    'দুই ধারে দুই রুই কাতলা ভেসে উঠেছে,',
+                    'কে দেখেছে? কে দেখেছে? দাদা দেখেছে।'
+                ]
+            },
+            {
+                id: 'rhyme_aam_pata',
+                title: 'আম পাতা জোড়া জোড়া',
+                poet: 'প্রচলিত বাংলা ছড়া',
+                emoji: '🥭🐎',
+                cost: 10,
+                lines: [
+                    'আম পাতা জোড়া জোড়া,',
+                    'মারবো চাবুক চড়বো ঘোড়া।',
+                    'ওরে বুবু সরে দাঁড়া,',
+                    'আসছে আমার পাগলা ঘোড়া!',
+                    'পাগলা ঘোড়া ক্ষেপেছে,',
+                    'চাবুক ছুঁড়ে মেরেছে!'
+                ]
+            },
+            {
+                id: 'rhyme_tai_tai',
+                title: 'তাই তাই তাই মামা বাড়ি যাই',
+                poet: 'প্রচলিত বাংলা ছড়া',
+                emoji: '🥭🏡',
+                cost: 12,
+                lines: [
+                    'তাই তাই তাই,',
+                    'মামা বাড়ি যাই।',
+                    'মামা দিল দুধ ভাত,',
+                    'পেট ভরে খাই।',
+                    'মামী দিল কলা,',
+                    'ভরে গেল গলা!'
+                ]
+            },
+            {
+                id: 'rhyme_bak_bakum',
+                title: 'বাক বাকুম পায়রা',
+                poet: 'রোকনুজ্জামান খান',
+                emoji: '🕊️👑',
+                cost: 15,
+                lines: [
+                    'বাক বাকুম পায়রা,',
+                    'মাথায় দিয়ে টায়রা।',
+                    'বউ সাজবে কাল কি?',
+                    'চড়বে সোনার পালকি!'
+                ]
+            },
+            {
+                id: 'rhyme_khuki_kathberali',
+                title: 'খুকি ও কাঠবেড়ালি',
+                poet: 'কাজী নজরুল ইসলাম',
+                emoji: '🐿️🍈',
+                cost: 18,
+                lines: [
+                    'কাঠবেড়ালি! কাঠবেড়ালি! পেয়ারা তুমি খাও?',
+                    'গুড়-মুড়ি খাও? দুধ-ভাত খাও? বাতাবি নেবু? লাউ?',
+                    'বেড়াল-বাচ্চা? কুকুর-ছানা? তাও?—',
+                    'ডাইনি তুমি হোঁৎকা পেটুক,',
+                    'খাও একা পাও যেথায় যেটুক!'
+                ]
+            },
+            {
+                id: 'rhyme_railgari',
+                title: 'ছোট্ট সোনার রেলগাড়ি',
+                poet: 'শিশুতোষ ছড়া',
+                emoji: '🚂🌈',
+                cost: 20,
+                lines: [
+                    'ঝিক ঝিক ঝিক রেলগাড়ি যায়,',
+                    'সবুজ মাঠের বুক চিরে ধায়।',
+                    'পাহাড় নদী পেরিয়ে চলে,',
+                    'খোকন সোনা হাততালি তোলে!'
+                ]
+            }
+        ];
+
+        const cartoonStoriesData = [
+            {
+                id: 'cartoon_rabbit_book',
+                title: 'চশমা পরা খরগোশ ও জাদুর বই',
+                sub: 'পড়াশোনার আনন্দের কার্টুন গল্প',
+                emoji: '🐰📚',
+                cost: 0,
+                theme: 'meadow',
+                scenes: [
+                    { dur: 5200, text: 'সবুজ বনে চশমা পরা ছোট্ট খরগোশ খুব মন দিয়ে জাদুর বই পড়ছিল।' },
+                    { dur: 5400, text: 'বইয়ের পাতা খুলতেই আকাশে রঙিন অক্ষর আর তারা ঝিলমিল করে উঠল!' },
+                    { dur: 5200, text: 'খরগোশ খুশি হয়ে নাচতে লাগল এবং সবাইকে বলল, এসো আনন্দে পড়াশোনা করি!' }
+                ]
+            },
+            {
+                id: 'cartoon_hare_tortoise',
+                title: 'খরগোশ ও কচ্ছপের দৌড়',
+                sub: 'ধৈর্য ও অধ্যবসায়ের শিক্ষামূলক গল্প',
+                emoji: '🐢🏁',
+                cost: 0,
+                theme: 'race',
+                scenes: [
+                    { dur: 5200, text: 'বনের মাঠে খরগোশ আর কচ্ছপের মধ্যে দৌড় প্রতিযোগিতা শুরু হলো।' },
+                    { dur: 5600, text: 'খরগোশ অহংকার করে গাছের নিচে ঘুমিয়ে পড়ল, কিন্তু কচ্ছপ থামল না।' },
+                    { dur: 5200, text: 'ধীরে ধীরে হেঁটে কচ্ছপ ঠিকই বিজয়ের পতাকা ছুঁয়ে প্রথম হলো!' }
+                ]
+            },
+            {
+                id: 'cartoon_thirsty_crow',
+                title: 'তৃষ্ণার্ত কাক ও কলসির বুদ্ধি',
+                sub: 'বুদ্ধি খাটিয়ে সমস্যার সমাধান',
+                emoji: '🐦🏺',
+                cost: 0,
+                theme: 'crow',
+                scenes: [
+                    { dur: 5200, text: 'গরম দুপুরে এক তৃষ্ণার্ত কাক মাঠে একটি কলসি দেখতে পেল, কিন্তু জল ছিল অনেক নিচে।' },
+                    { dur: 5600, text: 'বুদ্ধিমান কাক ছোট ছোট নুড়ি পাথর এনে কলসির ভেতরে ফেলতে শুরু করল।' },
+                    { dur: 5200, text: 'জল ওপরে উঠে এলে কাক মনের আনন্দে জল খেয়ে আকাশে উড়ে গেল!' }
+                ]
+            },
+            {
+                id: 'cartoon_lion_mouse',
+                title: 'সিংহ ও ছোট্ট ইঁদুরের বন্ধুত্ব',
+                sub: 'ছোট বন্ধুও বড় উপকার করতে পারে',
+                emoji: '🦁🐭',
+                cost: 5,
+                theme: 'jungle',
+                scenes: [
+                    { dur: 5200, text: 'বনের রাজা সিংহ একদিন শিকারির জালে আটকা পড়ে গর্জন করতে লাগল।' },
+                    { dur: 5600, text: 'ছোট্ট ইঁদুর ছুটে এসে তার ধারালো দাঁত দিয়ে জালের দড়ি কেটে দিল।' },
+                    { dur: 5200, text: 'সিংহ মুক্তি পেয়ে ছোট্ট ইঁদুরকে ধন্যবাদ দিল এবং দুজনে প্রিয় বন্ধু হয়ে গেল!' }
+                ]
+            },
+            {
+                id: 'cartoon_moon_stars',
+                title: 'চাঁদ মামা ও তারার দেশের গল্প',
+                sub: 'রাতের আকাশের মিষ্টি রূপকথা',
+                emoji: '🌙✨',
+                cost: 8,
+                theme: 'night',
+                scenes: [
+                    { dur: 5200, text: 'রাতের আকাশে সোনালী চাঁদ মামা উঠে ছোট্ট তারাদের সাথে হাসছে।' },
+                    { dur: 5600, text: 'তারারা মিটিমিটি আলো জ্বেলে সব সোনামণিদের মিষ্টি ঘুমপাড়ানি গান শোনায়।' },
+                    { dur: 5200, text: 'চাঁদ মামা আশীর্বাদ করে বলে, ভালো থেকো আর মন দিয়ে লেখাপড়া করো!' }
+                ]
+            },
+            {
+                id: 'cartoon_jungle_train',
+                title: 'ছুকছুক রেলগাড়ি ও বনের পশুপাখি',
+                sub: 'রঙিন রেলগাড়িতে বনের ভ্রমণ',
+                emoji: '🚂🐘',
+                cost: 10,
+                theme: 'train',
+                scenes: [
+                    { dur: 5200, text: 'ঝিক ঝিক শব্দে রঙিন রেলগাড়ি পাহাড় আর সবুজ বনের পাশ দিয়ে ছুটে চলেছে।' },
+                    { dur: 5600, text: 'হাতি, ভাল্লুক আর পাখিরা হাত নেড়ে রেলগাড়ির যাত্রীদের স্বাগত জানাচ্ছে!' },
+                    { dur: 5200, text: 'সবাই মিলে আনন্দে গান গাইতে গাইতে ছোটদের পাঠশালায় পৌঁছে গেল!' }
+                ]
+            }
+        ];
+
+        const shopCatalog = {
+            avatars: [
+                { id: 'avatar_rabbit', icon: '🐰', name: 'মিষ্টি খরগোশ', desc: 'তোমার প্রথম বন্ধু (ফ্রি)', cost: 0 },
+                { id: 'avatar_lion', icon: '🦁', name: 'বীর সিংহ', desc: 'সাহসী ও বুদ্ধিমান বন্ধু', cost: 10 },
+                { id: 'avatar_panda', icon: '🐼', name: 'কিউট পান্ডা', desc: 'মিষ্টি ও আদুরে বন্ধু', cost: 15 },
+                { id: 'avatar_unicorn', icon: '🦄', name: 'জাদুর ইউনিকর্ন', desc: 'রঙিন স্বপ্নের বন্ধু', cost: 20 },
+                { id: 'avatar_rocket', icon: '🚀', name: 'মহাকাশ রকেট', desc: 'চাঁদে যাওয়ার রকেট', cost: 25 },
+                { id: 'avatar_robot', icon: '🤖', name: 'স্মার্ট রোবট', desc: 'বিজ্ঞানী রোবট বন্ধু', cost: 30 },
+                { id: 'avatar_tiger', icon: '🐯', name: 'রয়েল বেঙ্গল টাইগার', desc: 'বাংলার গর্ব বাঘমামা', cost: 40 }
+            ],
+            drawing: [
+                { id: 'draw_rainbow', icon: '🌈', name: 'রেইনবো ম্যাজিক তুলি', desc: 'আঁকার বোর্ডে রঙধনু রঙের জাদু তুলি', cost: 15 },
+                { id: 'sticker_pack_1', icon: '🦋', name: 'মজার স্টিকার প্যাক ১', desc: '⭐, ❤️, 🌸, 🦋 স্টিকার বোর্ডে লাগাও', cost: 20 },
+                { id: 'sticker_pack_2', icon: '🍦', name: 'সুপার স্টিকার প্যাক ২', desc: '🚀, 🍦, 🚗, 🎈 স্টিকার বোর্ডে লাগাও', cost: 25 }
+            ],
+            trophies: [
+                { id: 'trophy_medal', icon: '🥇', name: 'সোনালী স্টার পদক', desc: 'দারুণ পড়াশোনার গোল্ড মেডেল ও শংসাপত্র', cost: 30 },
+                { id: 'trophy_mega', icon: '🏆', name: 'মেগা চ্যাম্পিয়ন ট্রফি', desc: 'শ্রেষ্ঠ শিক্ষার্থী ট্রফি ও কৃতিত্বের শংসাপত্র', cost: 50 }
+            ]
+        };
+
+        /* ==========================================================================
+           4. NAVIGATION & VIEW ROUTING
+           ========================================================================== */
+        function navigateTo(section) {
+            stopAllVoicePlayback();
+            stopCartoonEngine();
+            if (section !== 'rhymes') activeRhymeId = null;
+            if (section !== 'cartoons') activeCartoonId = null;
+            currentSection = section;
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === section) {
+                    btn.className = 'nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-orange-600 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold text-sm shadow-sm';
+                    try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+                } else {
+                    btn.className = 'nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm';
+                }
+            });
+
+            renderActiveView();
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        }
+
+        function renderActiveView() {
+            const container = document.getElementById('appContainer');
+            if (!container) return;
+
+            switch (currentSection) {
+                case 'home': renderHome(container); break;
+                case 'bengali': renderBengali(container); break;
+                case 'english': renderEnglish(container); break;
+                case 'numbers': renderNumbers(container); break;
+                case 'colors': renderColorsAndShapes(container); break;
+                case 'rhymes': renderRhymesSection(container); break;
+                case 'cartoons': renderCartoonsSection(container); break;
+                case 'drawing': renderDrawingBoard(container); break;
+                case 'quiz': renderQuiz(container); break;
+                case 'shop': renderRewardShop(container); break;
+                case 'support': renderCustomerCare(container); break;
+                default: renderHome(container);
+            }
+        }
+
+        /* ==========================================================================
+           5. HOME DASHBOARD
+           ========================================================================== */
+        function renderHome(container) {
+            const unlockedRhymeCount = bengaliRhymesData.filter(r => r.cost === 0 || unlockedRhymes.includes(r.id)).length;
+            const unlockedCartoonCount = cartoonStoriesData.filter(c => c.cost === 0 || unlockedCartoons.includes(c.id)).length;
+
+            const cards = [
+                { id: 'bengali', title: 'বাংলা বর্ণমালা', sub: 'স্বরবর্ণ (অ-ঔ) ও ব্যঞ্জনবর্ণ (ক-ঁ)', emoji: 'অ', badge: 'বাংলা শেখো', grad: 'from-rose-400 to-rose-600' },
+                { id: 'english', title: 'ইংরেজি বর্ণমালা', sub: 'A থেকে Z বাংলা উচ্চারণসহ', emoji: '🔤', badge: 'ইংরেজি অক্ষর', grad: 'from-sky-400 to-blue-600' },
+                { id: 'numbers', title: 'সংখ্যা ও গণনা', sub: '১-২০ গুনে গুনে শেখা', emoji: '🔢', badge: 'গণিতের মজা', grad: 'from-amber-400 to-orange-600' },
+                { id: 'colors', title: 'রং ও আকার', sub: 'লাল-নীল রং ও বৃত্ত-ত্রিভুজ চেনা', emoji: '🎨', badge: 'রং ও আকৃতি', grad: 'from-emerald-400 to-teal-600' },
+                { id: 'rhymes', title: 'ছড়ার আসর', sub: `মজার বাংলা ছড়া (${unlockedRhymeCount}/${bengaliRhymesData.length} আনলক)`, emoji: '🎶', badge: 'বাংলা ছড়া 🔒', grad: 'from-cyan-500 to-blue-600' },
+                { id: 'cartoons', title: 'কার্টুন অ্যানিমেশন', sub: `মজার কার্টুন গল্প (${unlockedCartoonCount}/${cartoonStoriesData.length} আনলক)`, emoji: '🎬', badge: 'কার্টুন থিয়েটার', grad: 'from-indigo-500 to-purple-600' },
+                { id: 'drawing', title: 'আঁকা ও লেখা', sub: 'রঙিন তুলি, রেইনবো ব্রাশ ও স্টিকার', emoji: '✏️', badge: 'আঁকার বোর্ড', grad: 'from-purple-400 to-violet-600' },
+                { id: 'quiz', title: 'মজার কুইজ', sub: 'সঠিক উত্তরে +২ ⭐ (ভুলে -১ ⭐)', emoji: '🏆', badge: 'স্টার জেতো', grad: 'from-pink-400 to-fuchsia-600' },
+                { id: 'shop', title: 'পুরস্কার ও শংসাপত্র', sub: `বন্ধু, স্টিকার ও সার্টিফিকেট (⭐ ${starsEarned})`, emoji: '🎁', badge: 'পুরস্কার দোকান', grad: 'from-amber-500 to-amber-600' },
+                { id: 'support', title: 'কাস্টমার কেয়ার', sub: 'যেকোনো সাহায্য ও যোগাযোগের নম্বর', emoji: '📞', badge: 'সহায়তা কেন্দ্র', grad: 'from-slate-600 to-slate-800' }
+            ];
+
+            container.innerHTML = `
+                <div class="bg-white/95 border-4 border-amber-300 rounded-3xl p-4 sm:p-5 mb-5 flex items-center justify-between gap-3 shadow-sm pop-in">
+                    <div>
+                        <span class="inline-block bg-amber-100 text-amber-800 px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold mb-1">
+                            ✨ এসো খেলতে খেলতে শিখি ও স্টার জমাই ✨
+                        </span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold text-slate-800 leading-tight">
+                            স্বাগতম ${equippedAvatar} ${studentName || 'সোনামণি'}! 👋
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-600 font-semibold mt-1">
+                            পিতা: <b>${fatherName || 'অভিভাবক'}</b> • কুইজ খেলে স্টার জেতো এবং ছড়া, কার্টুন ও শংসাপত্র আনলক করো!
+                        </p>
+                    </div>
+                    <div class="text-4xl sm:text-5xl float-anim">🦁📚</div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="homeMenuGrid">
+                    ${cards.map((c, idx) => `
+                        <button type="button" data-nav="${c.id}" style="animation-delay:${idx * 25}ms"
+                            class="menu-card pop-in rounded-3xl p-5 text-white text-left bg-gradient-to-br ${c.grad} border-b-4 border-black/20 shadow-lg flex flex-col justify-between min-h-[148px] hover:-translate-y-1 active:translate-y-1 transition">
+                            <div class="flex items-start justify-between mb-2">
+                                <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">${c.badge}</span>
+                                <span class="text-4xl leading-none">${c.emoji}</span>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold leading-tight">${c.title}</div>
+                                <div class="text-sm opacity-95 font-semibold mt-0.5">${c.sub}</div>
+                            </div>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('homeMenuGrid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-nav]');
+                if (btn) {
+                    playPopTone(560);
+                    navigateTo(btn.dataset.nav);
+                }
+            });
+        }
+
+        /* ==========================================================================
+           6. BENGALI ALPHABET SECTION
+           ========================================================================== */
+        function renderBengali(container) {
+            const list = bengaliTab === 'swaraborno' ? swarabornoData : byanjonbornoData;
+            const themes = [
+                'bg-rose-100 border-rose-400 text-rose-900',
+                'bg-amber-100 border-amber-400 text-amber-900',
+                'bg-emerald-100 border-emerald-400 text-emerald-900',
+                'bg-sky-100 border-sky-400 text-sky-900',
+                'bg-purple-100 border-purple-400 text-purple-900',
+                'bg-orange-100 border-orange-400 text-orange-900'
+            ];
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-rose-600">বাংলা বর্ণমালা</h2>
+                        <p class="text-sm text-slate-600 font-semibold">যেকোনো অক্ষরে চাপ দাও এবং বাংলা উচ্চারণ শোনো 🔊</p>
+                    </div>
+                    <div class="inline-flex bg-white p-1 rounded-2xl border-2 border-rose-200 gap-1">
+                        <button type="button" id="tabSwaraborno" class="px-4 py-1.5 rounded-xl font-bold text-sm sm:text-base ${bengaliTab === 'swaraborno' ? 'bg-rose-600 text-white shadow' : 'text-slate-600'}">
+                            স্বরবর্ণ (১১)
+                        </button>
+                        <button type="button" id="tabByanjonborno" class="px-4 py-1.5 rounded-xl font-bold text-sm sm:text-base ${bengaliTab === 'byanjonborno' ? 'bg-rose-600 text-white shadow' : 'text-slate-600'}">
+                            ব্যঞ্জনবর্ণ (৩৯)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="bengaliGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                    ${list.map((item, idx) => `
+                        <button type="button" data-idx="${idx}" class="alpha-card ${themes[idx % themes.length]} rounded-2xl p-3 border-2 flex flex-col items-center justify-center text-center shadow-sm active:scale-95 transition">
+                            <span class="text-4xl font-extrabold leading-tight">${item.char}</span>
+                            <span class="text-2xl my-1">${item.emoji}</span>
+                            <span class="text-xs sm:text-sm font-bold">${item.word}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('tabSwaraborno').addEventListener('click', () => {
+                bengaliTab = 'swaraborno';
+                renderBengali(container);
+            });
+            document.getElementById('tabByanjonborno').addEventListener('click', () => {
+                bengaliTab = 'byanjonborno';
+                renderBengali(container);
+            });
+            document.getElementById('bengaliGrid').addEventListener('click', (e) => {
+                const card = e.target.closest('[data-idx]');
+                if (card) openFlashcard('bn', parseInt(card.dataset.idx, 10));
+            });
+        }
+
+        /* ==========================================================================
+           7. ENGLISH ALPHABET SECTION (SPOKEN STRICTLY IN BENGALI)
+           ========================================================================== */
+        function renderEnglish(container) {
+            const themes = [
+                'bg-sky-100 border-sky-400 text-sky-900',
+                'bg-indigo-100 border-indigo-400 text-indigo-900',
+                'bg-teal-100 border-teal-400 text-teal-900',
+                'bg-amber-100 border-amber-400 text-amber-900',
+                'bg-pink-100 border-pink-400 text-pink-900'
+            ];
+
+            container.innerHTML = `
+                <div class="mb-4">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-600">ইংরেজি বর্ণমালা (A - Z)</h2>
+                    <p class="text-sm text-slate-600 font-semibold">অক্ষরে চাপ দিয়ে বাংলায় উচ্চারণ ও অর্থ শোনো 🔊</p>
+                </div>
+
+                <div id="englishGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                    ${englishAlphabetData.map((item, idx) => `
+                        <button type="button" data-idx="${idx}" class="alpha-card ${themes[idx % themes.length]} rounded-2xl p-3 border-2 flex flex-col items-center justify-center text-center shadow-sm active:scale-95 transition">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-3xl sm:text-4xl font-extrabold">${item.char}</span>
+                                <span class="text-xl font-bold opacity-75">${item.char.toLowerCase()}</span>
+                            </div>
+                            <span class="text-2xl my-1">${item.emoji}</span>
+                            <span class="text-xs font-bold">${item.word} (${item.bnWord})</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('englishGrid').addEventListener('click', (e) => {
+                const card = e.target.closest('[data-idx]');
+                if (card) openFlashcard('en', parseInt(card.dataset.idx, 10));
+            });
+        }
+
+        /* ==========================================================================
+           8. NUMBERS & COUNTING SECTION
+           ========================================================================== */
+        function renderNumbers(container) {
+            container.innerHTML = `
+                <div class="mb-4">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-orange-600">সংখ্যা ও গণনা (১ - ২০)</h2>
+                    <p class="text-sm text-slate-600 font-semibold">সংখ্যায় চাপ দিয়ে ছবি গুনে গুনে শেখো 🔢</p>
+                </div>
+
+                <div id="numbersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+                    ${numbersData.map((item, idx) => `
+                        <button type="button" data-idx="${idx}" class="num-card bg-white border-2 border-amber-400 rounded-3xl p-3.5 flex flex-col items-center justify-between shadow-sm active:scale-95 transition">
+                            <div class="flex items-center justify-center gap-3 border-b-2 border-amber-100 pb-1.5 w-full">
+                                <span class="text-3xl font-extrabold text-orange-600">${item.bn}</span>
+                                <span class="text-slate-300 text-xl">|</span>
+                                <span class="text-3xl font-extrabold text-teal-600">${item.num}</span>
+                            </div>
+                            <div class="my-2 text-lg leading-snug min-h-[44px] flex flex-wrap items-center justify-center">
+                                ${Array(item.num).fill(item.emoji).join('')}
+                            </div>
+                            <div class="bg-amber-50 w-full py-1 px-2 rounded-xl font-bold text-sm text-slate-700">
+                                ${item.bnWord} • <span class="text-teal-700">${item.enWord}</span>
+                            </div>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('numbersGrid').addEventListener('click', (e) => {
+                const card = e.target.closest('[data-idx]');
+                if (card) openFlashcard('num', parseInt(card.dataset.idx, 10));
+            });
+        }
+
+        /* ==========================================================================
+           9. COLORS & SHAPES SECTION
+           ========================================================================== */
+        function renderColorsAndShapes(container) {
+            container.innerHTML = `
+                <div class="mb-3">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-teal-600">রং চিনি 🎨</h2>
+                    <p class="text-sm text-slate-600 font-semibold">রঙের কার্ডে চাপ দিয়ে বাংলায় রঙের নাম শোনো</p>
+                </div>
+
+                <div id="colorsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 mb-7">
+                    ${colorsData.map((c, idx) => `
+                        <button type="button" data-idx="${idx}" style="background:${c.hex}; border-color:${c.border}; color:${c.darkText ? '#0F172A' : '#FFFFFF'};"
+                            class="rounded-3xl p-4 border-4 flex flex-col items-center justify-center min-h-[130px] shadow-sm active:scale-95 transition">
+                            <span class="text-4xl mb-1">${c.emoji}</span>
+                            <span class="text-xl font-extrabold">${c.bn} রং</span>
+                            <span class="text-xs font-bold opacity-90">${c.en}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div class="mb-3">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo-600">আকার ও আকৃতি 🔺</h2>
+                    <p class="text-sm text-slate-600 font-semibold">বিভিন্ন জ্যামিতিক আকার চিনে নাও</p>
+                </div>
+
+                <div id="shapesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                    ${shapesData.map((s, idx) => `
+                        <button type="button" data-idx="${idx}" class="bg-white border-2 border-indigo-300 rounded-3xl p-4 flex flex-col items-center justify-center text-center shadow-sm active:scale-95 transition">
+                            <div class="mb-2">${s.svg}</div>
+                            <span class="text-xl font-extrabold text-indigo-700">${s.bn}</span>
+                            <span class="text-xs sm:text-sm font-bold text-slate-600">${s.en} • ${s.example}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('colorsGrid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-idx]');
+                if (btn) {
+                    trackLearningStep();
+                    const c = colorsData[parseInt(btn.dataset.idx, 10)];
+                    openSpotlightModal(`
+                        <div style="background:${c.hex}; border-color:${c.border};" class="w-28 h-28 mx-auto my-2 rounded-full border-4 flex items-center justify-center text-5xl shadow-md">${c.emoji}</div>
+                        <div class="text-3xl font-extrabold text-slate-800 mt-2">${c.bn} রং</div>
+                        <div class="text-lg font-bold text-slate-500">${c.en}</div>
+                    `, () => speakBengaliSingle(`এটি ${c.bn} রং`, 0.86));
+                }
+            });
+
+            document.getElementById('shapesGrid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-idx]');
+                if (btn) {
+                    trackLearningStep();
+                    const s = shapesData[parseInt(btn.dataset.idx, 10)];
+                    openSpotlightModal(`
+                        <div class="scale-125 my-4 flex justify-center">${s.svg}</div>
+                        <div class="text-3xl font-extrabold text-indigo-700">${s.bn}</div>
+                        <div class="text-lg font-bold text-slate-600">${s.en}</div>
+                        <div class="inline-block bg-slate-100 text-slate-700 px-3.5 py-1 rounded-full text-sm font-bold mt-2">যেমন: ${s.example}</div>
+                    `, () => speakBengaliSingle(`এটি ${s.bn} আকার, যেমন ${s.example}`, 0.86));
+                }
+            });
+        }
+
+        /* ==========================================================================
+           10. BENGALI RHYMES ('ছড়ার আসর') WITH STAR LOCK & INTERACTIVE RECITATION
+           ========================================================================== */
+        function isRhymeUnlocked(r) {
+            return r.cost === 0 || unlockedRhymes.includes(r.id);
+        }
+
+        function renderRhymesSection(container) {
+            if (activeRhymeId) {
+                const rhyme = bengaliRhymesData.find(r => r.id === activeRhymeId);
+                if (rhyme && isRhymeUnlocked(rhyme)) {
+                    renderRhymeReader(container, rhyme);
+                    return;
+                }
+                activeRhymeId = null;
+            }
+
+            const unlockedCount = bengaliRhymesData.filter(isRhymeUnlocked).length;
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 rounded-3xl p-5 text-white flex flex-wrap items-center justify-between gap-3 mb-5 shadow-lg pop-in">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">🎶 ছোটদের ছড়ার আসর</h2>
+                        <p class="text-sm sm:text-base opacity-95 mt-1">ছড়ায় চাপ দিয়ে মজার বাংলা ছড়া শোনো ও শেখো! লক করা ছড়াগুলো স্টার দিয়ে খোলো 🔓</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm border-2 border-white/40 rounded-2xl px-4 py-2 text-center">
+                        <div class="text-xs font-bold">আনলক হয়েছে</div>
+                        <div class="text-xl font-extrabold">${unlockedCount}/${bengaliRhymesData.length} • ⭐ ${starsEarned}</div>
+                    </div>
+                </div>
+
+                <div id="rhymeLockNotice" class="hidden bg-rose-50 border-2 border-rose-400 text-rose-800 rounded-2xl p-3 mb-4 font-extrabold text-center text-sm sm:text-base"></div>
+
+                <div id="rhymesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${bengaliRhymesData.map((r, idx) => {
+                        const unlocked = isRhymeUnlocked(r);
+                        return `
+                            <div id="rhymeCard_${r.id}" style="animation-delay:${idx * 25}ms"
+                                class="pop-in rounded-3xl p-4 border-2 shadow-sm flex flex-col justify-between relative ${unlocked ? 'bg-white border-sky-200' : 'bg-amber-50/70 border-amber-300'}">
+                                ${unlocked
+                                    ? `<span class="absolute top-3 right-3 bg-emerald-100 border border-emerald-400 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-extrabold">${r.cost === 0 ? '✨ ফ্রি ছড়া' : '✅ আনলকড'}</span>`
+                                    : `<span class="absolute top-3 right-3 bg-amber-100 border border-amber-400 text-amber-800 px-2.5 py-0.5 rounded-full text-xs font-extrabold">🔒 ${r.cost} ⭐</span>`
+                                }
+                                <div>
+                                    <div class="text-4xl mb-1.5">${r.emoji}</div>
+                                    <h3 class="text-xl font-extrabold text-slate-900">${r.title}</h3>
+                                    <div class="text-xs font-bold text-sky-700 mb-2">${r.poet}</div>
+                                    <p class="text-sm text-slate-600 font-semibold bg-slate-100/80 p-2.5 rounded-xl mb-3">
+                                        “${r.lines[0]}...”
+                                    </p>
+                                </div>
+
+                                ${unlocked
+                                    ? `<button type="button" data-open-rhyme="${r.id}" class="kid-btn w-full py-2.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5">
+                                        <span>📖</span><span>ছড়াটি পড়ো ও শোনো</span>
+                                       </button>`
+                                    : `<button type="button" data-unlock-rhyme="${r.id}" class="kid-btn w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5">
+                                        <span>🔓</span><span>${r.cost} ⭐ দিয়ে আনলক করো</span>
+                                       </button>`
+                                }
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            document.getElementById('rhymesGrid').addEventListener('click', (e) => {
+                const openBtn = e.target.closest('[data-open-rhyme]');
+                if (openBtn) {
+                    stopAllVoicePlayback();
+                    activeRhymeId = openBtn.dataset.openRhyme;
+                    renderRhymesSection(container);
+                    return;
+                }
+                const unlockBtn = e.target.closest('[data-unlock-rhyme]');
+                if (unlockBtn) {
+                    const rhyme = bengaliRhymesData.find(r => r.id === unlockBtn.dataset.unlockRhyme);
+                    if (!rhyme || isRhymeUnlocked(rhyme)) return;
+                    if (starsEarned < rhyme.cost) {
+                        playErrorTone();
+                        const card = document.getElementById(`rhymeCard_${rhyme.id}`);
+                        if (card) {
+                            card.classList.add('shake-anim');
+                            setTimeout(() => card.classList.remove('shake-anim'), 400);
+                        }
+                        const notice = document.getElementById('rhymeLockNotice');
+                        notice.classList.remove('hidden');
+                        notice.innerHTML = `
+                            🔒 <b>"${rhyme.title}"</b> ছড়াটি খুলতে আরও <b>${rhyme.cost - starsEarned} ⭐</b> লাগবে!
+                            <button type="button" id="goQuizFromRhymeBtn" class="ml-2 px-3 py-1 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold">
+                                🏆 কুইজ খেলে স্টার জেতো
+                            </button>
+                        `;
+                        document.getElementById('goQuizFromRhymeBtn').addEventListener('click', () => navigateTo('quiz'));
+                        speakBengaliSingle('এই ছড়াটি খুলতে আরও স্টার লাগবে! এসো কুইজ খেলে স্টার জিতি!');
+                        return;
+                    }
+                    deductStars(rhyme.cost);
+                    unlockedRhymes.push(rhyme.id);
+                    saveAppState();
+                    playSuccessChime();
+                    launchConfetti();
+                    speakBengaliSingle(`দারুণ! নতুন ছড়া ${rhyme.title} আনলক হয়েছে!`);
+                    activeRhymeId = rhyme.id;
+                    renderRhymesSection(container);
+                }
+            });
+        }
+
+        function renderRhymeReader(container, rhyme) {
+            container.innerHTML = `
+                <div class="max-w-2xl mx-auto mb-3 flex items-center justify-between">
+                    <button type="button" id="backToAllRhymesBtn" class="kid-btn bg-white border-2 border-slate-300 text-slate-700 px-3.5 py-2 rounded-2xl font-bold text-sm flex items-center gap-1.5">
+                        <span>⬅️</span><span>সব ছড়ায় ফিরে যাও</span>
+                    </button>
+                    <span class="bg-emerald-100 text-emerald-800 border border-emerald-400 px-3 py-1 rounded-full font-extrabold text-xs">
+                        ✅ আনলক করা ছড়া
+                    </span>
+                </div>
+
+                <div class="max-w-2xl mx-auto bg-white border-4 border-sky-400 rounded-3xl p-5 sm:p-6 shadow-xl text-center pop-in">
+                    <div class="text-5xl mb-1 float-anim">${rhyme.emoji}</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-sky-700">${rhyme.title}</h2>
+                    <div class="text-sm font-bold text-slate-500 mt-0.5">${rhyme.poet}</div>
+
+                    <div class="flex justify-center gap-2.5 flex-wrap mt-4">
+                        <button type="button" id="reciteFullRhymeBtn" class="kid-btn bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-5 py-2.5 rounded-2xl font-extrabold text-base flex items-center gap-1.5">
+                            <span>🔊</span><span>পুরো ছড়াটি শুনে শেখো</span>
+                        </button>
+                        <button type="button" id="stopRhymeBtn" class="kid-btn bg-rose-100 border-2 border-rose-400 text-rose-800 px-4 py-2.5 rounded-2xl font-extrabold text-base flex items-center gap-1.5">
+                            <span>⏹️</span><span>থামাও</span>
+                        </button>
+                    </div>
+
+                    <div id="rhymeLinesList" class="bg-gradient-to-b from-sky-50 to-amber-50 border-2 border-dashed border-sky-300 rounded-2xl p-3.5 my-4 flex flex-col gap-2">
+                        ${rhyme.lines.map((line, idx) => `
+                            <button type="button" id="rhymeLine_${idx}" data-line-idx="${idx}"
+                                class="rhyme-line-btn bg-white/90 border-2 border-transparent hover:border-sky-400 rounded-xl px-3.5 py-2.5 font-extrabold text-lg sm:text-xl text-slate-800 transition">
+                                ${line}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-500 font-bold">
+                        💡 যেকোনো লাইনে আলাদাভাবে চাপ দিলেও সেই লাইনটি বাংলায় পড়ে শোনাবে!
+                    </p>
+                </div>
+            `;
+
+            document.getElementById('backToAllRhymesBtn').addEventListener('click', () => {
+                stopAllVoicePlayback();
+                activeRhymeId = null;
+                renderRhymesSection(container);
+            });
+
+            document.getElementById('stopRhymeBtn').addEventListener('click', () => {
+                stopAllVoicePlayback();
+                highlightRhymeLine(-1);
+            });
+
+            document.getElementById('reciteFullRhymeBtn').addEventListener('click', () => {
+                stopAllVoicePlayback();
+                isRecitingRhyme = true;
+                trackLearningStep();
+                let idx = 0;
+
+                function reciteNext() {
+                    if (!isRecitingRhyme || idx >= rhyme.lines.length || activeRhymeId !== rhyme.id) {
+                        isRecitingRhyme = false;
+                        highlightRhymeLine(-1);
+                        return;
+                    }
+                    const current = idx++;
+                    highlightRhymeLine(current);
+                    speakBengaliSingle(rhyme.lines[current], 0.85, () => {
+                        if (isRecitingRhyme) setTimeout(reciteNext, 250);
+                    }, true);
+                }
+                reciteNext();
+            });
+
+            document.getElementById('rhymeLinesList').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-line-idx]');
+                if (!btn) return;
+                const lineIdx = parseInt(btn.dataset.lineIdx, 10);
+                stopAllVoicePlayback();
+                highlightRhymeLine(lineIdx);
+                trackLearningStep();
+                speakBengaliSingle(rhyme.lines[lineIdx], 0.86, () => highlightRhymeLine(-1));
+            });
+        }
+
+        function highlightRhymeLine(idx) {
+            activeRhymeLineIdx = idx;
+            document.querySelectorAll('.rhyme-line-btn').forEach((el, i) => {
+                if (i === idx) el.classList.add('rhyme-line-active');
+                else el.classList.remove('rhyme-line-active');
+            });
+        }
+
+        /* ==========================================================================
+           11. CARTOON ANIMATION THEATRE (60FPS HTML5 CANVAS + BENGALI NARRATION)
+           ========================================================================== */
+        function isCartoonUnlocked(c) {
+            return c.cost === 0 || unlockedCartoons.includes(c.id);
+        }
+
+        function renderCartoonsSection(container) {
+            if (activeCartoonId) {
+                const cartoon = cartoonStoriesData.find(c => c.id === activeCartoonId);
+                if (cartoon && isCartoonUnlocked(cartoon)) {
+                    renderCartoonTheatre(container, cartoon);
+                    return;
+                }
+                activeCartoonId = null;
+            }
+
+            const unlockedCount = cartoonStoriesData.filter(isCartoonUnlocked).length;
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-5 text-white flex flex-wrap items-center justify-between gap-3 mb-5 shadow-lg pop-in">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">🎬 ছোটদের কার্টুন অ্যানিমেশন</h2>
+                        <p class="text-sm sm:text-base opacity-95 mt-1">মজার কার্টুন গল্প দেখো ও বাংলা ধারাভাষ্য শোনো! প্রতিটি কার্টুন সম্পূর্ণ দেখলে <b>+২ ⭐</b> বোনাস!</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm border-2 border-white/40 rounded-2xl px-4 py-2 text-center">
+                        <div class="text-xs font-bold">আনলক হয়েছে</div>
+                        <div class="text-xl font-extrabold">${unlockedCount}/${cartoonStoriesData.length} • ⭐ ${starsEarned}</div>
+                    </div>
+                </div>
+
+                <div id="cartoonLockNotice" class="hidden bg-rose-50 border-2 border-rose-400 text-rose-800 rounded-2xl p-3 mb-4 font-extrabold text-center text-sm sm:text-base"></div>
+
+                <div id="cartoonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${cartoonStoriesData.map((c, idx) => {
+                        const unlocked = isCartoonUnlocked(c);
+                        return `
+                            <div id="cartoonCard_${c.id}" style="animation-delay:${idx * 25}ms"
+                                class="pop-in rounded-3xl p-4 border-2 shadow-sm flex flex-col justify-between relative ${unlocked ? 'bg-white border-indigo-200' : 'bg-amber-50/70 border-amber-300'}">
+                                ${unlocked
+                                    ? `<span class="absolute top-3 right-3 bg-emerald-100 border border-emerald-400 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-extrabold">${c.cost === 0 ? '✨ ফ্রি কার্টুন' : '✅ আনলকড'}</span>`
+                                    : `<span class="absolute top-3 right-3 bg-amber-100 border border-amber-400 text-amber-800 px-2.5 py-0.5 rounded-full text-xs font-extrabold">🔒 ${c.cost} ⭐</span>`
+                                }
+                                <div>
+                                    <div class="text-5xl mb-1.5">${c.emoji}</div>
+                                    <h3 class="text-xl font-extrabold text-slate-900">${c.title}</h3>
+                                    <div class="text-xs font-bold text-indigo-700 mb-2">${c.sub}</div>
+                                    <p class="text-sm text-slate-600 font-semibold bg-slate-100/80 p-2.5 rounded-xl mb-3">
+                                        “${c.scenes[0].text}”
+                                    </p>
+                                </div>
+
+                                ${unlocked
+                                    ? `<button type="button" data-play-cartoon="${c.id}" class="kid-btn w-full py-2.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5">
+                                        <span>▶️</span><span>কার্টুন দেখো</span>
+                                       </button>`
+                                    : `<button type="button" data-unlock-cartoon="${c.id}" class="kid-btn w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5">
+                                        <span>🔓</span><span>${c.cost} ⭐ দিয়ে আনলক করো</span>
+                                       </button>`
+                                }
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            document.getElementById('cartoonsGrid').addEventListener('click', (e) => {
+                const playBtn = e.target.closest('[data-play-cartoon]');
+                if (playBtn) {
+                    stopAllVoicePlayback();
+                    activeCartoonId = playBtn.dataset.playCartoon;
+                    renderCartoonsSection(container);
+                    return;
+                }
+                const unlockBtn = e.target.closest('[data-unlock-cartoon]');
+                if (unlockBtn) {
+                    const c = cartoonStoriesData.find(x => x.id === unlockBtn.dataset.unlockCartoon);
+                    if (!c || isCartoonUnlocked(c)) return;
+                    if (starsEarned < c.cost) {
+                        playErrorTone();
+                        const card = document.getElementById(`cartoonCard_${c.id}`);
+                        if (card) {
+                            card.classList.add('shake-anim');
+                            setTimeout(() => card.classList.remove('shake-anim'), 400);
+                        }
+                        const notice = document.getElementById('cartoonLockNotice');
+                        notice.classList.remove('hidden');
+                        notice.innerHTML = `
+                            🔒 <b>"${c.title}"</b> কার্টুনটি খুলতে আরও <b>${c.cost - starsEarned} ⭐</b> লাগবে!
+                            <button type="button" id="goQuizFromCartoonBtn" class="ml-2 px-3 py-1 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold">
+                                🏆 কুইজ খেলে স্টার জেতো
+                            </button>
+                        `;
+                        document.getElementById('goQuizFromCartoonBtn').addEventListener('click', () => navigateTo('quiz'));
+                        speakBengaliSingle('এই কার্টুনটি খুলতে আরও স্টার লাগবে! এসো কুইজ খেলে স্টার জিতি!');
+                        return;
+                    }
+                    deductStars(c.cost);
+                    unlockedCartoons.push(c.id);
+                    saveAppState();
+                    playSuccessChime();
+                    launchConfetti();
+                    speakBengaliSingle(`দারুণ! নতুন কার্টুন ${c.title} আনলক হয়েছে!`);
+                    activeCartoonId = c.id;
+                    renderCartoonsSection(container);
+                }
+            });
+        }
+
+        function renderCartoonTheatre(container, cartoon) {
+            container.innerHTML = `
+                <div id="cartoonTheatreWrapper" class="max-w-3xl mx-auto bg-white border-4 border-indigo-400 rounded-3xl p-4 sm:p-5 shadow-xl pop-in">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <button type="button" id="backToCartoonsBtn" class="kid-btn bg-slate-100 border-2 border-slate-300 text-slate-800 px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                            <span>⬅️</span><span>সব কার্টুন</span>
+                        </button>
+                        <h3 class="text-base sm:text-xl font-extrabold text-indigo-700 text-center">${cartoon.emoji} ${cartoon.title}</h3>
+                        <button type="button" id="toggleCartoonFsBtn" class="kid-btn bg-indigo-100 border-2 border-indigo-400 text-indigo-800 px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm">
+                            ⛶ বড় পর্দা
+                        </button>
+                    </div>
+
+                    <div class="relative w-full aspect-video bg-sky-200 rounded-2xl overflow-hidden border-2 border-indigo-300 shadow-inner">
+                        <canvas id="cartoonCanvas" class="w-full h-full block"></canvas>
+                        <div id="cartoonSceneBadge" class="absolute top-2.5 left-2.5 bg-slate-900/75 text-white px-3 py-1 rounded-full text-xs font-extrabold">
+                            দৃশ্য ১ / ${cartoon.scenes.length}
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" id="cartoonPlayPauseBtn" class="kid-btn px-5 py-2.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm sm:text-base">
+                            ⏸️ বিরতি
+                        </button>
+                        <button type="button" id="cartoonRestartBtn" class="kid-btn px-4 py-2.5 rounded-2xl bg-amber-500 text-white font-extrabold text-sm sm:text-base">
+                            🔄 আবার শুরু
+                        </button>
+                        <button type="button" id="cartoonRepeatVoiceBtn" class="kid-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white font-extrabold text-sm sm:text-base">
+                            🔊 আবার শোনো
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            cartoonPlayer.isPlaying = true;
+            cartoonPlayer.isFullscreen = false;
+            cartoonPlayer.sceneIdx = 0;
+            cartoonPlayer.sceneStartTime = performance.now();
+            cartoonPlayer.elapsedInScene = 0;
+
+            document.getElementById('backToCartoonsBtn').addEventListener('click', () => {
+                stopCartoonEngine();
+                stopAllVoicePlayback();
+                activeCartoonId = null;
+                renderCartoonsSection(container);
+            });
+
+            document.getElementById('toggleCartoonFsBtn').addEventListener('click', () => {
+                const wrap = document.getElementById('cartoonTheatreWrapper');
+                const btn = document.getElementById('toggleCartoonFsBtn');
+                cartoonPlayer.isFullscreen = !cartoonPlayer.isFullscreen;
+                if (cartoonPlayer.isFullscreen) {
+                    wrap.classList.add('theatre-fullscreen');
+                    btn.textContent = '✕ ছোট পর্দা';
+                } else {
+                    wrap.classList.remove('theatre-fullscreen');
+                    btn.textContent = '⛶ বড় পর্দা';
+                }
+                resizeCartoonCanvas();
+            });
+
+            document.getElementById('cartoonPlayPauseBtn').addEventListener('click', () => {
+                const btn = document.getElementById('cartoonPlayPauseBtn');
+                if (cartoonPlayer.isPlaying) {
+                    cartoonPlayer.isPlaying = false;
+                    stopAllVoicePlayback();
+                    btn.innerHTML = '▶️ চালু করো';
+                } else {
+                    cartoonPlayer.isPlaying = true;
+                    cartoonPlayer.sceneStartTime = performance.now() - cartoonPlayer.elapsedInScene;
+                    btn.innerHTML = '⏸️ বিরতি';
+                    speakBengaliSingle(cartoon.scenes[cartoonPlayer.sceneIdx].text, 0.86);
+                    runCartoonLoop(cartoon);
+                }
+            });
+
+            document.getElementById('cartoonRestartBtn').addEventListener('click', () => {
+                cartoonPlayer.sceneIdx = 0;
+                cartoonPlayer.elapsedInScene = 0;
+                cartoonPlayer.sceneStartTime = performance.now();
+                cartoonPlayer.isPlaying = true;
+                document.getElementById('cartoonPlayPauseBtn').innerHTML = '⏸️ বিরতি';
+                updateCartoonSceneUI(cartoon);
+                runCartoonLoop(cartoon);
+            });
+
+            document.getElementById('cartoonRepeatVoiceBtn').addEventListener('click', () => {
+                speakBengaliSingle(cartoon.scenes[cartoonPlayer.sceneIdx].text, 0.86);
+            });
+
+            resizeCartoonCanvas();
+            updateCartoonSceneUI(cartoon);
+            runCartoonLoop(cartoon);
+        }
+
+        function resizeCartoonCanvas() {
+            const c = document.getElementById('cartoonCanvas');
+            if (!c || !c.parentElement) return;
+            const r = c.parentElement.getBoundingClientRect();
+            c.width = Math.max(320, Math.floor(r.width || 640));
+            c.height = Math.max(180, Math.floor(r.height || 360));
+        }
+
+        function updateCartoonSceneUI(cartoon) {
+            const scene = cartoon.scenes[cartoonPlayer.sceneIdx];
+            const badge = document.getElementById('cartoonSceneBadge');
+            if (badge) badge.textContent = `দৃশ্য ${toBengaliDigits(cartoonPlayer.sceneIdx + 1)} / ${toBengaliDigits(cartoon.scenes.length)}`;
+            if (scene) speakBengaliSingle(scene.text, 0.86);
+        }
+
+        function drawCartoonFrame(ctx, w, h, cartoon, sceneIdx, progress, timeSec) {
+            ctx.clearRect(0, 0, w, h);
+
+            // Sky & Backdrop
+            const isNight = cartoon.theme === 'night';
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+            if (isNight) {
+                skyGrad.addColorStop(0, '#0F172A');
+                skyGrad.addColorStop(1, '#1E3A8A');
+            } else {
+                skyGrad.addColorStop(0, '#38BDF8');
+                skyGrad.addColorStop(1, '#BAE6FD');
+            }
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h * 0.72);
+
+            // Sun or Moon + Twinkling Stars
+            if (isNight) {
+                ctx.font = `${Math.floor(h * 0.16)}px serif`;
+                ctx.fillText('🌙', w * 0.14, h * 0.22 + Math.sin(timeSec * 2) * 5);
+                for (let i = 0; i < 8; i++) {
+                    const sx = ((i * 137) % Math.max(1, Math.floor(w * 0.85))) + w * 0.08;
+                    const sy = ((i * 53) % Math.max(1, Math.floor(h * 0.42))) + h * 0.08;
+                    ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(timeSec * 3 + i));
+                    ctx.font = `${Math.floor(h * 0.06)}px serif`;
+                    ctx.fillText('⭐', sx, sy);
+                }
+                ctx.globalAlpha = 1;
+            } else {
+                ctx.font = `${Math.floor(h * 0.16)}px serif`;
+                ctx.fillText('☀️', w * 0.82, h * 0.20 + Math.sin(timeSec * 2) * 4);
+                const cloudX = ((timeSec * 28) % (w + 120)) - 60;
+                ctx.font = `${Math.floor(h * 0.12)}px serif`;
+                ctx.fillText('☁️', cloudX, h * 0.18);
+                ctx.fillText('☁️', (cloudX + w * 0.48) % (w + 80), h * 0.26);
+            }
+
+            // Green Meadow Ground
+            const groundGrad = ctx.createLinearGradient(0, h * 0.68, 0, h);
+            groundGrad.addColorStop(0, isNight ? '#14532D' : '#4ADE80');
+            groundGrad.addColorStop(1, isNight ? '#052E16' : '#16A34A');
+            ctx.fillStyle = groundGrad;
+            ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+            // Decorative Trees & Flowers
+            ctx.font = `${Math.floor(h * 0.18)}px serif`;
+            ctx.fillText('🌳', w * 0.06, h * 0.70);
+            ctx.fillText('🌲', w * 0.86, h * 0.70);
+
+            const bounce = Math.abs(Math.sin(timeSec * 6)) * (h * 0.045);
+            ctx.textAlign = 'center';
+
+            // Story-specific dynamic 60fps animation
+            if (cartoon.id === 'cartoon_hare_tortoise') {
+                const tortoiseX = w * (0.18 + (sceneIdx * 0.22) + progress * 0.20);
+                const hareX = sceneIdx === 0 ? w * (0.20 + progress * 0.45) : w * 0.65;
+                ctx.font = `${Math.floor(h * 0.16)}px serif`;
+                ctx.fillText('🏁', w * 0.86, h * 0.78);
+                ctx.fillText('🐢', tortoiseX, h * 0.80 - bounce * 0.5);
+                ctx.fillText(sceneIdx === 1 ? '💤🐰' : '🐰', hareX, h * 0.74 - (sceneIdx === 0 ? bounce : 0));
+            } else if (cartoon.id === 'cartoon_thirsty_crow') {
+                const crowX = w * (0.25 + progress * 0.22);
+                const crowY = h * 0.46 - Math.sin(timeSec * 5) * 14;
+                ctx.font = `${Math.floor(h * 0.18)}px serif`;
+                ctx.fillText('🏺', w * 0.56, h * 0.80);
+                ctx.fillText('🐦', crowX, crowY);
+                if (sceneIdx >= 1) {
+                    ctx.font = `${Math.floor(h * 0.09)}px serif`;
+                    ctx.fillText('💧✨', w * 0.56, h * 0.64 - bounce * 0.4);
+                }
+            } else if (cartoon.id === 'cartoon_jungle_train') {
+                const trainX = w * (0.15 + progress * 0.65);
+                ctx.font = `${Math.floor(h * 0.19)}px serif`;
+                ctx.fillText('🚂🚃🚃', trainX, h * 0.78 - bounce * 0.35);
+                ctx.font = `${Math.floor(h * 0.14)}px serif`;
+                ctx.fillText('🐘', w * 0.22, h * 0.74);
+                ctx.fillText('🐻', w * 0.78, h * 0.74);
+            } else if (cartoon.id === 'cartoon_lion_mouse') {
+                ctx.font = `${Math.floor(h * 0.20)}px serif`;
+                ctx.fillText('🦁', w * 0.44, h * 0.78 - (sceneIdx === 2 ? bounce : 0));
+                const mouseX = w * (0.68 - progress * 0.14);
+                ctx.font = `${Math.floor(h * 0.13)}px serif`;
+                ctx.fillText('🐭', mouseX, h * 0.81 - bounce * 0.6);
+                if (sceneIdx === 2) {
+                    ctx.font = `${Math.floor(h * 0.12)}px serif`;
+                    ctx.fillText('❤️✨', w * 0.50, h * 0.52 - bounce);
+                }
+            } else if (cartoon.id === 'cartoon_moon_stars') {
+                ctx.font = `${Math.floor(h * 0.22)}px serif`;
+                ctx.fillText('🌝', w * 0.50, h * 0.36 + Math.sin(timeSec * 2) * 8);
+                ctx.font = `${Math.floor(h * 0.14)}px serif`;
+                ctx.fillText('🌟', w * 0.30, h * 0.44 - bounce);
+                ctx.fillText('🌟', w * 0.70, h * 0.44 - bounce);
+                ctx.fillText('🛌👶', w * 0.50, h * 0.82);
+            } else {
+                // Default: চশমা পরা খরগোশ ও জাদুর বই
+                ctx.font = `${Math.floor(h * 0.21)}px serif`;
+                ctx.fillText('🐰', w * 0.45, h * 0.78 - bounce);
+                ctx.font = `${Math.floor(h * 0.14)}px serif`;
+                ctx.fillText('📖', w * 0.56, h * 0.78 - bounce * 0.7);
+                if (sceneIdx >= 1) {
+                    ctx.font = `${Math.floor(h * 0.11)}px serif`;
+                    ctx.fillText('✨ অ  A  ১ ⭐', w * 0.50, h * 0.42 - bounce);
+                }
+            }
+            ctx.textAlign = 'left';
+        }
+
+        function runCartoonLoop(cartoon) {
+            if (cartoonPlayer.rafId) cancelAnimationFrame(cartoonPlayer.rafId);
+
+            function step(now) {
+                if (!cartoonPlayer.isPlaying || activeCartoonId !== cartoon.id) return;
+                const canvas = document.getElementById('cartoonCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+
+                const scene = cartoon.scenes[cartoonPlayer.sceneIdx];
+                cartoonPlayer.elapsedInScene = now - cartoonPlayer.sceneStartTime;
+                const progress = Math.min(1, cartoonPlayer.elapsedInScene / scene.dur);
+
+                drawCartoonFrame(ctx, canvas.width, canvas.height, cartoon, cartoonPlayer.sceneIdx, progress, now / 1000);
+
+                if (progress >= 1) {
+                    if (cartoonPlayer.sceneIdx < cartoon.scenes.length - 1) {
+                        cartoonPlayer.sceneIdx += 1;
+                        cartoonPlayer.sceneStartTime = now;
+                        cartoonPlayer.elapsedInScene = 0;
+                        updateCartoonSceneUI(cartoon);
+                    } else {
+                        cartoonPlayer.isPlaying = false;
+                        const btn = document.getElementById('cartoonPlayPauseBtn');
+                        if (btn) btn.innerHTML = '🔄 আবার দেখো';
+                        if (!cartoonPlayer.rewardClaimedFor[cartoon.id]) {
+                            cartoonPlayer.rewardClaimedFor[cartoon.id] = true;
+                            addStars(2);
+                            playSuccessChime();
+                            launchConfetti();
+                            speakBengaliSingle('দারুণ! তুমি পুরো কার্টুন দেখে +২ বোনাস স্টার জিতেছো!');
+                        }
+                        return;
+                    }
+                }
+                cartoonPlayer.rafId = requestAnimationFrame(step);
+            }
+            cartoonPlayer.rafId = requestAnimationFrame(step);
+        }
+
+        /* ==========================================================================
+           12. FULL-SCREEN FLASHCARD VIEWER & SPOTLIGHT MODAL
+           ========================================================================== */
+        function toBengaliDigits(num) {
+            const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(num).replace(/\d/g, d => digits[Number(d)]);
+        }
+
+        function openFlashcard(type, index) {
+            playPopTone(580);
+            trackLearningStep();
+            fsState = { isOpen: true, type, index, touchStartX: 0 };
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const overlay = document.getElementById('fullscreenFlashcard');
+            const counterEl = document.getElementById('fsCounterPill');
+            const contentEl = document.getElementById('fsFlashcardContent');
+            const centerCard = document.getElementById('fsCenterCard');
+            const speakBtn = document.getElementById('fsSpeakBtn');
+            if (!overlay || !contentEl) return;
+
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            centerCard.classList.remove('pop-in');
+            void centerCard.offsetWidth;
+            centerCard.classList.add('pop-in');
+
+            let speakFn = () => {};
+
+            if (fsState.type === 'bn') {
+                const list = bengaliTab === 'swaraborno' ? swarabornoData : byanjonbornoData;
+                const idx = ((fsState.index % list.length) + list.length) % list.length;
+                fsState.index = idx;
+                const item = list[idx];
+                const title = bengaliTab === 'swaraborno' ? 'স্বরবর্ণ' : 'ব্যঞ্জনবর্ণ';
+
+                counterEl.textContent = `${title} • ${toBengaliDigits(idx + 1)} / ${toBengaliDigits(list.length)}`;
+                centerCard.style.borderColor = '#FB7185';
+                contentEl.innerHTML = `
+                    <span class="inline-block bg-rose-100 text-rose-800 px-4 py-1 rounded-full font-extrabold text-sm mb-2">বাংলা বর্ণমালা (${title})</span>
+                    <div class="text-8xl sm:text-9xl font-extrabold text-rose-600 leading-none">${item.char}</div>
+                    <div class="text-7xl sm:text-8xl my-3 float-anim">${item.emoji}</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-800">${item.char}-তে <span class="text-rose-600">${item.word}</span></div>
+                `;
+                speakFn = () => speakBengaliSingle(item.speech, 0.85);
+            } else if (fsState.type === 'en') {
+                const list = englishAlphabetData;
+                const idx = ((fsState.index % list.length) + list.length) % list.length;
+                fsState.index = idx;
+                const item = list[idx];
+
+                counterEl.textContent = `ইংরেজি অক্ষর • ${toBengaliDigits(idx + 1)} / ${toBengaliDigits(list.length)}`;
+                centerCard.style.borderColor = '#38BDF8';
+                contentEl.innerHTML = `
+                    <span class="inline-block bg-sky-100 text-sky-800 px-4 py-1 rounded-full font-extrabold text-sm mb-2">ইংরেজি বর্ণমালা</span>
+                    <div class="text-8xl sm:text-9xl font-extrabold text-blue-600 leading-none">
+                        ${item.char}<span class="text-6xl text-blue-400">${item.char.toLowerCase()}</span>
+                    </div>
+                    <div class="text-7xl sm:text-8xl my-3 float-anim">${item.emoji}</div>
+                    <div class="text-2xl sm:text-4xl font-extrabold text-slate-800">${item.char} (${item.word}) • <span class="text-blue-600">${item.bnWord}</span></div>
+                `;
+                speakFn = () => speakBengaliSingle(item.speech, 0.85);
+            } else {
+                const list = numbersData;
+                const idx = ((fsState.index % list.length) + list.length) % list.length;
+                fsState.index = idx;
+                const item = list[idx];
+
+                counterEl.textContent = `সংখ্যা • ${toBengaliDigits(idx + 1)} / ${toBengaliDigits(list.length)}`;
+                centerCard.style.borderColor = '#FBBF24';
+                contentEl.innerHTML = `
+                    <span class="inline-block bg-amber-100 text-amber-800 px-4 py-1 rounded-full font-extrabold text-sm mb-2">সংখ্যা ও গণনা</span>
+                    <div class="flex items-center justify-center gap-4 my-1">
+                        <span class="text-7xl sm:text-8xl font-extrabold text-orange-600">${item.bn}</span>
+                        <span class="text-4xl text-slate-300">|</span>
+                        <span class="text-7xl sm:text-8xl font-extrabold text-teal-600">${item.num}</span>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 my-3 text-2xl sm:text-3xl leading-relaxed max-h-36 overflow-y-auto">
+                        ${Array(item.num).fill(item.emoji).join(' ')}
+                    </div>
+                    <div class="text-2xl sm:text-4xl font-extrabold text-slate-800">${item.bn} • <span class="text-orange-600">${item.bnWord}</span> (${item.enWord})</div>
+                `;
+                speakFn = () => speakBengaliSingle(`${item.bn}, ${item.bnWord}, ইংরেজিতে ${item.enWord}`, 0.85);
+            }
+
+            speakBtn.onclick = () => {
+                playPopTone(620);
+                speakFn();
+            };
+            speakFn();
+        }
+
+        function stepFlashcard(delta) {
+            if (!fsState.isOpen) return;
+            playPopTone(delta > 0 ? 600 : 500);
+            trackLearningStep();
+            fsState.index += delta;
+            renderFlashcard();
+        }
+
+        function closeFlashcard() {
+            stopAllVoicePlayback();
+            fsState.isOpen = false;
+            const overlay = document.getElementById('fullscreenFlashcard');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }
+        }
+
+        function openSpotlightModal(html, speakFn) {
+            playPopTone(560);
+            const modal = document.getElementById('spotlightModal');
+            document.getElementById('modalContent').innerHTML = html;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('modalSpeakBtn').onclick = () => {
+                if (speakFn) speakFn();
+            };
+            if (speakFn) speakFn();
+        }
+
+        function closeSpotlightModal() {
+            stopAllVoicePlayback();
+            const modal = document.getElementById('spotlightModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ==========================================================================
+           13. DRAWING & TRACING BOARD
+           ========================================================================== */
+        function renderDrawingBoard(container) {
+            const palette = ['#EF4444', '#F97316', '#FACC15', '#22C55E', '#3B82F6', '#A855F7', '#EC4899', '#1E293B'];
+            const traceChars = ['অ', 'আ', 'ক', 'খ', 'A', 'B', '১', '২', '★', '♥'];
+            const hasRainbow = unlockedItems.includes('draw_rainbow');
+            const hasPack1 = unlockedItems.includes('sticker_pack_1');
+            const hasPack2 = unlockedItems.includes('sticker_pack_2');
+
+            const stickers = [];
+            if (hasPack1) stickers.push('⭐', '❤️', '🌸', '🦋');
+            if (hasPack2) stickers.push('🚀', '🍦', '🚗', '🎈');
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-purple-700">ছবি আঁকার ও লেখার বোর্ড 🖍️</h2>
+                        <p class="text-sm text-slate-600 font-semibold">আঙুল বা মাউস দিয়ে আঁকো, অক্ষর লেখো অথবা স্টিকার লাগাও!</p>
+                    </div>
+                    <button type="button" id="clearCanvasBtn" class="kid-btn bg-rose-500 text-white px-4 py-2 rounded-2xl font-bold text-sm flex items-center gap-1.5">
+                        <span>🗑️</span><span>সব মুছে ফেলো</span>
+                    </button>
+                </div>
+
+                <div id="traceBar" class="bg-white/95 border-2 border-purple-200 rounded-2xl p-2.5 mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                    <span class="text-xs sm:text-sm font-extrabold text-purple-800 whitespace-nowrap">হাত ঘুরিয়ে লেখো:</span>
+                    <button type="button" data-guide="" class="px-3 py-1 rounded-xl border-2 font-extrabold text-sm whitespace-nowrap ${canvasState.guideText === '' ? 'bg-purple-600 text-white border-purple-700' : 'bg-purple-50 text-purple-800 border-purple-200'}">খালি বোর্ড</button>
+                    ${traceChars.map(ch => `
+                        <button type="button" data-guide="${ch}" class="px-3 py-1 rounded-xl border-2 font-extrabold text-base whitespace-nowrap ${canvasState.guideText === ch ? 'bg-purple-600 text-white border-purple-700' : 'bg-purple-50 text-purple-800 border-purple-200'}">${ch}</button>
+                    `).join('')}
+                </div>
+
+                <div class="relative w-full h-[50vh] min-h-[290px] bg-white border-4 border-purple-400 rounded-3xl overflow-hidden shadow-md">
+                    <div class="absolute inset-0 flex items-center justify-center text-[11rem] sm:text-[13rem] font-extrabold text-slate-300/65 pointer-events-none">${canvasState.guideText}</div>
+                    <canvas id="drawingCanvas" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+                </div>
+
+                <div id="drawToolbar" class="mt-3 bg-white border-2 border-purple-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        ${palette.map(hex => `
+                            <button type="button" data-color="${hex}" style="background:${hex};"
+                                class="w-9 h-9 rounded-full border-2 shadow ${!canvasState.isEraser && !canvasState.isRainbow && !canvasState.activeSticker && canvasState.color === hex ? 'ring-4 ring-slate-900 scale-110' : 'border-white'}">
+                            </button>
+                        `).join('')}
+
+                        ${hasRainbow
+                            ? `<button type="button" id="rainbowBrushBtn" style="background:conic-gradient(red,yellow,lime,aqua,blue,magenta,red);" class="kid-btn px-3 py-1.5 rounded-xl text-white font-extrabold text-xs sm:text-sm shadow">🌈 রেইনবো তুলি</button>`
+                            : `<button type="button" id="unlockRainbowBtn" class="kid-btn bg-slate-100 border-2 border-dashed border-slate-400 text-slate-700 px-3 py-1.5 rounded-xl font-bold text-xs">🔒 রেইনবো তুলি (১৫⭐)</button>`
+                        }
+
+                        <button type="button" id="eraserBrushBtn" class="kid-btn px-3.5 py-1.5 rounded-xl border-2 font-bold text-sm ${canvasState.isEraser ? 'bg-amber-200 border-amber-500 text-slate-900' : 'bg-slate-100 border-slate-300 text-slate-700'}">
+                            🧼 রাবার
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-2xl">
+                        <span class="text-xs font-bold text-slate-600">তুলির মাপ:</span>
+                        ${[6, 12, 22].map(sz => `
+                            <button type="button" data-brush-size="${sz}" class="w-8 h-8 rounded-xl flex items-center justify-center ${canvasState.size === sz ? 'bg-purple-600 text-white' : 'bg-white text-slate-700'}">
+                                <span style="width:${sz / 1.5 + 4}px; height:${sz / 1.5 + 4}px;" class="rounded-full bg-current block"></span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div id="stickerBar" class="mt-2.5 bg-amber-50 border-2 border-dashed border-amber-400 rounded-2xl p-2.5 flex flex-wrap items-center gap-2">
+                    <span class="text-xs sm:text-sm font-extrabold text-amber-800">✨ মজার স্টিকার স্ট্যাম্প:</span>
+                    ${stickers.map(st => `
+                        <button type="button" data-sticker="${st}" class="text-2xl w-11 h-11 rounded-xl border-2 flex items-center justify-center ${canvasState.activeSticker === st ? 'bg-orange-100 border-orange-500 scale-110' : 'bg-white border-amber-200'}">${st}</button>
+                    `).join('')}
+                    ${(!hasPack1 || !hasPack2)
+                        ? `<button type="button" id="goShopStickerBtn" class="kid-btn bg-amber-200 border border-amber-500 text-amber-900 px-3 py-1.5 rounded-xl font-bold text-xs">🎁 আরও স্টিকার আনলক করো</button>`
+                        : ''
+                    }
+                </div>
+            `;
+
+            document.getElementById('clearCanvasBtn').addEventListener('click', () => {
+                const c = document.getElementById('drawingCanvas');
+                if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+                playPopTone(400);
+            });
+
+            document.getElementById('traceBar').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-guide]');
+                if (!btn) return;
+                canvasState.guideText = btn.dataset.guide;
+                if (canvasState.guideText) {
+                    const map = { 'A': 'এ', 'B': 'বি', '★': 'তারা', '♥': 'হৃদয়' };
+                    speakBengaliSingle(map[canvasState.guideText] || canvasState.guideText, 0.85);
+                }
+                renderDrawingBoard(container);
+            });
+
+            document.getElementById('drawToolbar').addEventListener('click', (e) => {
+                const sw = e.target.closest('[data-color]');
+                if (sw) {
+                    canvasState.color = sw.dataset.color;
+                    canvasState.isEraser = false;
+                    canvasState.isRainbow = false;
+                    canvasState.activeSticker = '';
+                    renderDrawingBoard(container);
+                    return;
+                }
+                if (e.target.closest('#rainbowBrushBtn')) {
+                    canvasState.isRainbow = true;
+                    canvasState.isEraser = false;
+                    canvasState.activeSticker = '';
+                    speakBengaliSingle('রেইনবো ম্যাজিক তুলি চালু হয়েছে!');
+                    renderDrawingBoard(container);
+                    return;
+                }
+                if (e.target.closest('#unlockRainbowBtn')) { navigateTo('shop'); return; }
+                if (e.target.closest('#eraserBrushBtn')) {
+                    canvasState.isEraser = true;
+                    canvasState.isRainbow = false;
+                    canvasState.activeSticker = '';
+                    renderDrawingBoard(container);
+                    return;
+                }
+                const szBtn = e.target.closest('[data-brush-size]');
+                if (szBtn) {
+                    canvasState.size = parseInt(szBtn.dataset.brushSize, 10);
+                    renderDrawingBoard(container);
+                }
+            });
+
+            document.getElementById('stickerBar').addEventListener('click', (e) => {
+                const stBtn = e.target.closest('[data-sticker]');
+                if (stBtn) {
+                    const st = stBtn.dataset.sticker;
+                    canvasState.activeSticker = canvasState.activeSticker === st ? '' : st;
+                    canvasState.isEraser = false;
+                    renderDrawingBoard(container);
+                    return;
+                }
+                if (e.target.closest('#goShopStickerBtn')) navigateTo('shop');
+            });
+
+            setTimeout(setupCanvas, 20);
+        }
+
+        function setupCanvas() {
+            const canvas = document.getElementById('drawingCanvas');
+            if (!canvas || !canvas.parentElement) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = Math.max(260, Math.floor(rect.width || 320));
+            canvas.height = Math.max(240, Math.floor(rect.height || 300));
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            function getPoint(e) {
+                const r = canvas.getBoundingClientRect();
+                if (e.touches && e.touches.length > 0) {
+                    return { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
+                }
+                return { x: e.clientX - r.left, y: e.clientY - r.top };
+            }
+
+            function onStart(e) {
+                if (e.cancelable) e.preventDefault();
+                const p = getPoint(e);
+                if (canvasState.activeSticker) {
+                    ctx.font = `${canvasState.size * 3 + 26}px serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(canvasState.activeSticker, p.x, p.y);
+                    playPopTone(640);
+                    return;
+                }
+                canvasState.isDrawing = true;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+            }
+
+            function onMove(e) {
+                if (!canvasState.isDrawing || canvasState.activeSticker) return;
+                if (e.cancelable) e.preventDefault();
+                const p = getPoint(e);
+                ctx.lineWidth = canvasState.isEraser ? 28 : canvasState.size;
+                if (canvasState.isRainbow && !canvasState.isEraser) {
+                    canvasState.rainbowHue = (canvasState.rainbowHue + 6) % 360;
+                    ctx.strokeStyle = `hsl(${canvasState.rainbowHue}, 95%, 50%)`;
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                } else {
+                    ctx.strokeStyle = canvasState.isEraser ? '#FFFFFF' : canvasState.color;
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+                }
+            }
+
+            function onEnd() {
+                if (canvasState.isDrawing) {
+                    canvasState.isDrawing = false;
+                    ctx.closePath();
+                }
+            }
+
+            canvas.onmousedown = onStart;
+            canvas.onmousemove = onMove;
+            window.onmouseup = onEnd;
+            canvas.ontouchstart = onStart;
+            canvas.ontouchmove = onMove;
+            canvas.ontouchend = onEnd;
+        }
+
+        /* ==========================================================================
+           14. FUN QUIZ (+2 STARS CORRECT, -1 STAR WRONG)
+           ========================================================================== */
+        function buildQuizQuestion() {
+            const pool = [
+                ...swarabornoData.map(i => ({ prompt: `কোন অক্ষর দিয়ে "${i.word}" হয়?`, emoji: i.emoji, answer: i.char, speech: `কোন অক্ষর দিয়ে ${i.word} হয়?`, cat: 'bn' })),
+                ...byanjonbornoData.slice(0, 20).map(i => ({ prompt: `কোন অক্ষর দিয়ে "${i.word}" হয়?`, emoji: i.emoji, answer: i.char, speech: `কোন অক্ষর দিয়ে ${i.word} হয়?`, cat: 'bn' })),
+                ...englishAlphabetData.map(i => ({ prompt: `কোন ইংরেজি অক্ষর দিয়ে "${i.bnWord}" হয়?`, emoji: i.emoji, answer: i.char, speech: `কোন ইংরেজি অক্ষর দিয়ে ${i.bnWord} হয়?`, cat: 'en' })),
+                ...numbersData.slice(0, 12).map(n => ({ prompt: `গুনে বলো এখানে কয়টি ছবি আছে?`, emoji: Array(n.num).fill(n.emoji).join(' '), answer: n.bn, speech: `গুনে বলো এখানে কয়টি ছবি আছে?`, cat: 'num' })),
+                ...colorsData.map(c => ({ prompt: `এই ছবিটির রং কী?`, emoji: c.emoji, answer: c.bn, speech: `এই ছবিটির রং কী?`, cat: 'color' }))
+            ];
+
+            const correct = pool[Math.floor(Math.random() * pool.length)];
+            const distractors = pool.filter(p => p.cat === correct.cat && p.answer !== correct.answer)
+                .sort(() => 0.5 - Math.random()).slice(0, 3);
+            const options = [correct, ...distractors].sort(() => 0.5 - Math.random());
+
+            quizState = {
+                question: correct,
+                options,
+                answered: false,
+                streak: quizState.streak || 0,
+                roundCount: quizState.roundCount || 0
+            };
+        }
+
+        function renderQuiz(container) {
+            if (!quizState.question) buildQuizQuestion();
+            const q = quizState.question;
+
+            container.innerHTML = `
+                <div class="max-w-xl mx-auto flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-fuchsia-700">মজার কুইজ 🏆</h2>
+                    <div class="flex gap-2 items-center">
+                        <span class="bg-amber-100 border-2 border-amber-400 px-3 py-1 rounded-full font-extrabold text-xs sm:text-sm text-amber-800">রাউন্ড: ${quizState.roundCount}/5 🎯</span>
+                        <span class="bg-fuchsia-100 border-2 border-fuchsia-400 px-3 py-1 rounded-full font-extrabold text-xs sm:text-sm text-fuchsia-800">টানা সঠিক: ${quizState.streak} 🔥</span>
+                    </div>
+                </div>
+
+                <div class="max-w-xl mx-auto bg-white border-4 border-fuchsia-400 rounded-3xl p-5 sm:p-6 text-center shadow-xl pop-in">
+                    <div class="flex justify-center gap-2 flex-wrap mb-3">
+                        <button type="button" id="speakQuizPromptBtn" class="kid-btn bg-fuchsia-100 text-fuchsia-900 px-3.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                            <span>🔊</span><span>প্রশ্নটি আবার শোনো</span>
+                        </button>
+                        <span class="bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1 rounded-full text-xs font-extrabold">
+                            সঠিক: +২ ⭐ | ভুল: -১ ⭐
+                        </span>
+                    </div>
+
+                    <div class="${q.cat === 'num' ? 'text-3xl sm:text-4xl' : 'text-7xl'} my-3 leading-snug float-anim">${q.emoji}</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">${q.prompt}</h3>
+
+                    <div id="quizFeedback" class="min-h-[46px] flex items-center justify-center mt-3">
+                        <span class="text-slate-500 text-sm font-semibold">নিচের ৪টি অপশন থেকে সঠিক উত্তরটি বাছো 👇</span>
+                    </div>
+
+                    <div id="quizOptionsGrid" class="grid grid-cols-2 gap-3 mt-3">
+                        ${quizState.options.map((opt, idx) => `
+                            <button type="button" id="quizOpt_${idx}" data-opt-idx="${idx}"
+                                class="kid-btn bg-gradient-to-b from-amber-50 to-amber-100 border-2 border-amber-400 rounded-2xl py-4 px-2 text-2xl sm:text-3xl font-extrabold text-slate-800">
+                                ${opt.answer}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <button type="button" id="nextQuizBtn" class="kid-btn hidden mt-5 w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold text-lg items-center justify-center">
+                        পরের প্রশ্ন ➡️
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('speakQuizPromptBtn').addEventListener('click', () => speakBengaliSingle(q.speech, 0.88));
+            document.getElementById('quizOptionsGrid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-opt-idx]');
+                if (btn) handleQuizAnswer(parseInt(btn.dataset.optIdx, 10));
+            });
+            document.getElementById('nextQuizBtn').addEventListener('click', () => {
+                buildQuizQuestion();
+                renderQuiz(container);
+            });
+
+            speakBengaliSingle(q.speech, 0.88);
+        }
+
+        function handleQuizAnswer(idx) {
+            if (quizState.answered || !quizState.question) return;
+            const chosen = quizState.options[idx];
+            if (!chosen) return;
+
+            const isCorrect = chosen.answer === quizState.question.answer;
+            const btn = document.getElementById(`quizOpt_${idx}`);
+            const feedback = document.getElementById('quizFeedback');
+
+            if (isCorrect) {
+                quizState.answered = true;
+                quizState.streak += 1;
+                quizState.roundCount += 1;
+
+                let gain = 2;
+                let bonusText = '';
+                if (quizState.roundCount >= 5) {
+                    gain += 5;
+                    quizState.roundCount = 0;
+                    bonusText = ' +৫ বোনাস স্টার (রাউন্ড সম্পূর্ণ)! 🎊';
+                }
+
+                addStars(gain);
+                playSuccessChime();
+                launchConfetti();
+
+                if (btn) btn.className = 'kid-btn bg-emerald-500 border-2 border-emerald-700 rounded-2xl py-4 px-2 text-2xl sm:text-3xl font-extrabold text-white';
+                feedback.innerHTML = `<div class="bg-emerald-100 text-emerald-800 border-2 border-emerald-400 px-4 py-1.5 rounded-xl font-extrabold text-sm">🎉 দারুণ! একদম সঠিক উত্তর! (+${gain} ⭐)${bonusText}</div>`;
+                speakBengaliSingle(bonusText ? 'অসাধারণ! তুমি ৫টি প্রশ্নের রাউন্ড শেষ করে বোনাস স্টার জিতেছো!' : 'দারুণ! একদম সঠিক উত্তর!', 0.94);
+
+                const nextBtn = document.getElementById('nextQuizBtn');
+                nextBtn.classList.remove('hidden');
+                nextBtn.classList.add('flex');
+            } else {
+                quizState.streak = 0;
+                const lost = deductStars(1);
+                playErrorTone();
+
+                if (btn) {
+                    btn.className = 'shake-anim bg-rose-200 border-2 border-rose-500 rounded-2xl py-4 px-2 text-2xl sm:text-3xl font-extrabold text-rose-900';
+                    setTimeout(() => btn.classList.remove('shake-anim'), 400);
+                }
+
+                const msg = lost > 0
+                    ? '❌ ইশ! ভুল উত্তর! ১টি স্টার কমে গেল। আবার চেষ্টা করো!'
+                    : '❌ ইশ! ভুল উত্তর! আবার চেষ্টা করো সোনামণি!';
+                feedback.innerHTML = `<div class="bg-rose-100 text-rose-800 border-2 border-rose-400 px-4 py-1.5 rounded-xl font-extrabold text-sm">${msg}</div>`;
+                speakBengaliSingle(lost > 0 ? 'ইশ! ভুল উত্তর! ১টি স্টার কমে গেল। আবার চেষ্টা করো!' : 'ইশ! ভুল উত্তর! আবার চেষ্টা করো!', 0.94);
+            }
+        }
+
+        /* ==========================================================================
+           15. REWARD SHOP & DOWNLOADABLE CERTIFICATE
+           ========================================================================== */
+        function renderRewardShop(container) {
+            function renderCard(item, cat) {
+                const unlocked = unlockedItems.includes(item.id);
+                const equipped = cat === 'avatars' && equippedAvatar === item.icon;
+                const canBuy = starsEarned >= item.cost;
+
+                let btnHtml = '';
+                if (!unlocked) {
+                    btnHtml = `<button type="button" data-buy-id="${item.id}" data-buy-cat="${cat}" ${canBuy ? '' : 'disabled'}
+                        class="w-full py-2.5 rounded-xl font-extrabold text-xs sm:text-sm ${canBuy ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">
+                        ${canBuy ? '🔓 আনলক করো' : '🔒 স্টার জমাও'} (${item.cost} ⭐)
+                    </button>`;
+                } else if (cat === 'avatars') {
+                    btnHtml = equipped
+                        ? `<button type="button" class="w-full py-2 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-900 font-extrabold text-xs sm:text-sm">✅ এখন ব্যবহার হচ্ছে</button>`
+                        : `<button type="button" data-equip-icon="${item.icon}" data-equip-name="${item.name}" class="w-full py-2 rounded-xl bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">✨ ব্যবহার করো</button>`;
+                } else if (cat === 'drawing') {
+                    btnHtml = `<button type="button" data-go-draw="1" class="w-full py-2 rounded-xl bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">✏️ বোর্ডে গিয়ে আঁকো</button>`;
+                } else {
+                    btnHtml = `<button type="button" data-open-cert="${item.id}" class="w-full py-2 rounded-xl bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">📜 শংসাপত্র দেখো</button>`;
+                }
+
+                return `
+                    <div class="rounded-3xl p-4 border-2 flex flex-col items-center justify-between text-center shadow-sm ${equipped ? 'bg-amber-50 border-amber-400' : (unlocked ? 'bg-emerald-50/60 border-emerald-300' : 'bg-white border-slate-200')}">
+                        <div class="text-5xl mb-1">${item.icon}</div>
+                        <div class="text-base sm:text-lg font-extrabold text-slate-800">${item.name}</div>
+                        <div class="text-xs text-slate-500 font-semibold my-1.5">${item.desc}</div>
+                        ${btnHtml}
+                    </div>
+                `;
+            }
+
+            const dispStudent = studentName || 'সোনামণি';
+            const dispFather = fatherName || 'অভিভাবক';
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-r from-amber-500 via-orange-600 to-pink-600 rounded-3xl p-5 text-white flex flex-wrap items-center justify-between gap-3 mb-5 shadow-lg pop-in">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">🎁 পুরস্কার দোকান ও শংসাপত্র</h2>
+                        <p class="text-sm sm:text-base opacity-95 mt-1">তোমার অর্জিত স্টার দিয়ে নতুন বন্ধু, ম্যাজিক তুলি, স্টিকার ও শংসাপত্র আনলক করো!</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm border-2 border-white/40 rounded-2xl px-4 py-2 text-center">
+                        <div class="text-xs font-bold">তোমার জমানো স্টার</div>
+                        <div class="text-2xl font-extrabold">⭐ ${starsEarned}</div>
+                    </div>
+                </div>
+
+                <!-- Student & Father Name Certificate Box -->
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 border-4 border-double border-amber-600 rounded-3xl p-5 mb-6 text-center shadow-md pop-in">
+                    <div class="text-4xl">📜🏅</div>
+                    <div class="text-xs font-extrabold text-amber-800 mt-1">ছোটদের পাঠশালা • শিক্ষার্থী শংসাপত্র</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-amber-950 my-1">কৃতিত্বের শংসাপত্র</h3>
+                    <div class="text-base sm:text-xl font-extrabold text-blue-900 my-1">
+                        ${equippedAvatar} ছাত্র/ছাত্রী: <span>${dispStudent}</span> • পিতা: <span>${dispFather}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-700">
+                        অর্জিত স্টার: <b>⭐ ${starsEarned}</b> • আনলক করা ছড়া: <b>${bengaliRhymesData.filter(isRhymeUnlocked).length}/${bengaliRhymesData.length}</b> • কার্টুন: <b>${cartoonStoriesData.filter(isCartoonUnlocked).length}/${cartoonStoriesData.length}</b>
+                    </p>
+                    <div class="flex justify-center gap-2.5 flex-wrap mt-3">
+                        <button type="button" id="openFullCertBtn" class="kid-btn px-4 py-2 rounded-2xl bg-emerald-600 text-white font-bold text-sm">🪪 নাম সম্পাদনা ও দেখো</button>
+                        <button type="button" id="quickDownloadCertBtn" class="kid-btn px-4 py-2 rounded-2xl bg-amber-600 text-white font-bold text-sm">📥 শংসাপত্র ডাউনলোড করো</button>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-orange-600 mb-2.5">🦁 প্রোফাইল বন্ধু</h3>
+                <div class="shop-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 mb-6">
+                    ${shopCatalog.avatars.map(i => renderCard(i, 'avatars')).join('')}
+                </div>
+
+                <h3 class="text-xl font-extrabold text-purple-700 mb-2.5">✨ আঁকার ম্যাজিক প্যাক</h3>
+                <div class="shop-grid grid grid-cols-2 sm:grid-cols-3 gap-3.5 mb-6">
+                    ${shopCatalog.drawing.map(i => renderCard(i, 'drawing')).join('')}
+                </div>
+
+                <h3 class="text-xl font-extrabold text-amber-700 mb-2.5">🏆 চ্যাম্পিয়ন ট্রফি ও শংসাপত্র</h3>
+                <div class="shop-grid grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                    ${shopCatalog.trophies.map(i => renderCard(i, 'trophies')).join('')}
+                </div>
+            `;
+
+            document.getElementById('openFullCertBtn').addEventListener('click', () => openCertModal('trophy_medal'));
+            document.getElementById('quickDownloadCertBtn').addEventListener('click', () => downloadCertificatePNG('🏅', 'কৃতিত্বের শংসাপত্র'));
+
+            container.querySelectorAll('.shop-grid').forEach(grid => {
+                grid.addEventListener('click', (e) => {
+                    const buyBtn = e.target.closest('[data-buy-id]');
+                    if (buyBtn && !buyBtn.disabled) {
+                        const cat = buyBtn.dataset.buyCat;
+                        const item = (shopCatalog[cat] || []).find(x => x.id === buyBtn.dataset.buyId);
+                        if (!item || unlockedItems.includes(item.id) || starsEarned < item.cost) return;
+                        deductStars(item.cost);
+                        unlockedItems.push(item.id);
+                        if (cat === 'avatars') equippedAvatar = item.icon;
+                        saveAppState();
+                        updateHeaderUI();
+                        playSuccessChime();
+                        launchConfetti();
+                        speakBengaliSingle(`অভিনন্দন! তুমি ${item.name} আনলক করেছো!`);
+                        renderRewardShop(container);
+                        if (cat === 'trophies') setTimeout(() => openCertModal(item.id), 450);
+                        return;
+                    }
+                    const eqBtn = e.target.closest('[data-equip-icon]');
+                    if (eqBtn) {
+                        equippedAvatar = eqBtn.dataset.equipIcon;
+                        saveAppState();
+                        updateHeaderUI();
+                        playPopTone(580);
+                        speakBengaliSingle(`${eqBtn.dataset.equipName} এখন তোমার প্রোফাইল বন্ধু!`);
+                        renderRewardShop(container);
+                        return;
+                    }
+                    if (e.target.closest('[data-go-draw]')) { navigateTo('drawing'); return; }
+                    const certBtn = e.target.closest('[data-open-cert]');
+                    if (certBtn) openCertModal(certBtn.dataset.openCert);
+                });
+            });
+        }
+
+        function openCertModal(trophyId) {
+            const isMega = trophyId === 'trophy_mega';
+            const icon = isMega ? '🏆' : '🥇';
+            const title = isMega ? 'কৃতিত্বের শংসাপত্র (মেগা চ্যাম্পিয়ন)' : 'কৃতিত্বের শংসাপত্র (সোনালী পদক)';
+            const sName = studentName || 'সোনামণি';
+            const fName = fatherName || 'অভিভাবক';
+
+            openSpotlightModal(`
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 border-4 border-double border-amber-600 rounded-2xl p-4">
+                    <div class="text-5xl float-anim">${icon}</div>
+                    <div class="text-xs font-extrabold text-amber-800 mt-1">ছোটদের পাঠশালা • বিশেষ সম্মাননা</div>
+                    <h3 class="text-lg font-extrabold text-amber-950 my-1">${title}</h3>
+                    <p class="text-xs text-slate-600">এই গৌরবময় শংসাপত্রটি অত্যন্ত আনন্দের সাথে প্রদান করা হচ্ছে</p>
+
+                    <div class="bg-gradient-to-r from-sky-600 to-blue-700 text-yellow-300 border-2 border-amber-400 rounded-xl py-1.5 px-3 my-2 text-xl font-extrabold">
+                        ${equippedAvatar} <span id="certPrevS">${sName}</span>
+                    </div>
+                    <div class="text-sm font-extrabold text-amber-900 mb-2">পিতা: <span id="certPrevF">${fName}</span></div>
+
+                    <div class="flex flex-col items-center gap-1.5 my-2">
+                        <input type="text" id="certInputS" value="${sName}" placeholder="ছাত্র/ছাত্রীর নাম" class="w-full max-w-xs px-3 py-1.5 border-2 border-amber-400 rounded-xl font-bold text-center text-amber-950 bg-white">
+                        <input type="text" id="certInputF" value="${fName}" placeholder="বাবার নাম" class="w-full max-w-xs px-3 py-1.5 border-2 border-amber-400 rounded-xl font-bold text-center text-amber-950 bg-white">
+                    </div>
+
+                    <p class="text-xs font-bold text-slate-800 mt-1">অসাধারণ মনোযোগের সাথে পড়াশোনা করে <b>⭐ ${starsEarned} স্টার</b> অর্জনের জন্য!</p>
+                    <button type="button" id="modalDlCertBtn" class="kid-btn mt-3 w-full py-2.5 rounded-xl bg-amber-600 text-white font-extrabold text-sm">📥 শংসাপত্র ডাউনলোড করো</button>
+                </div>
+            `, () => speakBengaliSingle(`অভিনন্দন ${sName}! তুমি একজন দারুণ শিক্ষার্থী!`));
+
+            setTimeout(() => {
+                const inS = document.getElementById('certInputS');
+                const inF = document.getElementById('certInputF');
+                const dl = document.getElementById('modalDlCertBtn');
+                if (inS) inS.addEventListener('input', () => {
+                    studentName = inS.value.trim() || 'সোনামণি';
+                    document.getElementById('certPrevS').textContent = studentName;
+                    saveAppState();
+                    updateHeaderUI();
+                });
+                if (inF) inF.addEventListener('input', () => {
+                    fatherName = inF.value.trim() || 'অভিভাবক';
+                    document.getElementById('certPrevF').textContent = fatherName;
+                    saveAppState();
+                });
+                if (dl) dl.addEventListener('click', () => downloadCertificatePNG(icon, title));
+            }, 30);
+        }
+
+        function downloadCertificatePNG(badgeIcon = '🏅', awardTitle = 'কৃতিত্বের শংসাপত্র') {
+            try {
+                const c = document.createElement('canvas');
+                c.width = 960;
+                c.height = 680;
+                const ctx = c.getContext('2d');
+                const finalStudent = studentName || 'সোনামণি';
+                const finalFather = fatherName || 'অভিভাবক';
+                const dateStr = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+                grad.addColorStop(0, '#FFFBEB');
+                grad.addColorStop(0.5, '#FEF3C7');
+                grad.addColorStop(1, '#E0F2FE');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, c.width, c.height);
+
+                ctx.strokeStyle = '#D97706';
+                ctx.lineWidth = 14;
+                ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
+                ctx.strokeStyle = '#F59E0B';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(44, 44, c.width - 88, c.height - 88);
+
+                ctx.font = '32px serif';
+                ctx.fillText('⭐', 75, 88);
+                ctx.fillText('⭐', 885, 88);
+                ctx.fillText('🎨', 75, 625);
+                ctx.fillText('📚', 885, 625);
+
+                ctx.textAlign = 'center';
+                ctx.font = '74px serif';
+                ctx.fillText(badgeIcon, 480, 132);
+
+                ctx.fillStyle = '#EA580C';
+                ctx.font = 'bold 34px sans-serif';
+                ctx.fillText('ছোটদের পাঠশালা', 480, 184);
+
+                ctx.fillStyle = '#92400E';
+                ctx.font = 'bold 32px sans-serif';
+                ctx.fillText(awardTitle, 480, 232);
+
+                ctx.fillStyle = '#475569';
+                ctx.font = '22px sans-serif';
+                ctx.fillText('এই গৌরবময় শংসাপত্রটি অত্যন্ত আনন্দের সাথে প্রদান করা হচ্ছে', 480, 278);
+
+                ctx.fillStyle = '#1D4ED8';
+                ctx.fillRect(180, 302, 600, 72);
+                ctx.strokeStyle = '#F59E0B';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(180, 302, 600, 72);
+
+                ctx.fillStyle = '#FDE047';
+                ctx.font = 'bold 40px sans-serif';
+                ctx.fillText(`${equippedAvatar} ${finalStudent}`, 480, 350);
+
+                ctx.fillStyle = '#78350F';
+                ctx.font = 'bold 30px sans-serif';
+                ctx.fillText(`পিতা: ${finalFather}`, 480, 422);
+
+                ctx.fillStyle = '#1E293B';
+                ctx.font = 'bold 24px sans-serif';
+                ctx.fillText(`অ্যাপে পড়াশোনা, ছড়া, কার্টুন ও কুইজে সাফল্য এবং ⭐ ${starsEarned} স্টার অর্জনের জন্য!`, 480, 478);
+
+                ctx.fillStyle = '#0D9488';
+                ctx.font = 'bold 21px sans-serif';
+                ctx.fillText('✨ তোমার এই কৃতিত্বের জন্য অনেক অনেক অভিনন্দন ও ভালোবাসা ✨', 480, 522);
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#64748B';
+                ctx.font = 'bold 19px sans-serif';
+                ctx.fillText(`তারিখ: ${dateStr}`, 95, 595);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#B45309';
+                ctx.font = 'bold 22px sans-serif';
+                ctx.fillText('🏅 ছোটদের পাঠশালা টিম', 865, 595);
+
+                const a = document.createElement('a');
+                a.download = `${finalStudent}_Chhotoder_Pathshala_Certificate.png`;
+                a.href = c.toDataURL('image/png');
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showBannerToast('শংসাপত্র ডাউনলোড হয়েছে! 📜✅');
+            } catch (e) {}
+        }
+
+        /* ==========================================================================
+           16. CUSTOMER CARE ('কাস্টমার কেয়ার') SECTION
+           ========================================================================== */
+        function renderCustomerCare(container) {
+            const supportEmail = 'Rijumonda792@gmail.com';
+            const supportPhone = '9883059792';
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-800 rounded-3xl p-5 text-white text-center mb-5 shadow-lg pop-in">
+                    <div class="text-5xl mb-1 float-anim">📞🤝</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">কাস্টমার কেয়ার ও সহায়তা কেন্দ্র</h2>
+                    <p class="text-sm sm:text-base opacity-95 mt-1">
+                        ছোটদের পাঠশালা অ্যাপ সংক্রান্ত যেকোনো প্রশ্ন, পরামর্শ বা সহায়তার জন্য সরাসরি নিচের ফোন নম্বর বা ইমেইলে যোগাযোগ করুন
+                    </p>
+                </div>
+
+                <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Phone Card -->
+                    <div class="bg-white border-2 border-blue-200 rounded-3xl p-5 text-center shadow-sm pop-in">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-100 text-3xl flex items-center justify-center mb-2">📱</div>
+                        <div class="text-sm font-bold text-slate-500">কাস্টমার কেয়ার ফোন নম্বর</div>
+                        <div class="text-2xl font-extrabold text-blue-900 my-1.5">${supportPhone}</div>
+                        <div class="flex flex-col gap-2 mt-3">
+                            <a href="tel:${supportPhone}" class="kid-btn w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-extrabold text-base flex items-center justify-center gap-1.5">
+                                <span>📞</span><span>এখনই কল করুন</span>
+                            </a>
+                            <a href="https://wa.me/91${supportPhone}?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%9B%E0%A7%8B%E0%A6%9F%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A6%B6%E0%A6%BE%E0%A6%B2%E0%A6%BE%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener"
+                               class="kid-btn w-full py-2.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-base flex items-center justify-center gap-1.5">
+                                <span>💬</span><span>WhatsApp মেসেজ</span>
+                            </a>
+                            <button type="button" id="copySupportPhoneBtn" class="kid-btn w-full py-2 rounded-2xl bg-slate-100 border-2 border-slate-300 text-slate-800 font-bold text-sm">
+                                📋 ফোন নম্বর কপি করুন
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="bg-white border-2 border-amber-200 rounded-3xl p-5 text-center shadow-sm pop-in">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-3xl flex items-center justify-center mb-2">✉️</div>
+                        <div class="text-sm font-bold text-slate-500">কাস্টমার কেয়ার ইমেইল আইডি</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-amber-900 my-2 break-all">${supportEmail}</div>
+                        <div class="flex flex-col gap-2 mt-3">
+                            <a href="mailto:${supportEmail}?subject=%E0%A6%9B%E0%A7%8B%E0%A6%9F%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A6%B6%E0%A6%BE%E0%A6%B2%E0%A6%BE%20%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A7%9F%E0%A6%A4%E0%A6%BE"
+                               class="kid-btn w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-base flex items-center justify-center gap-1.5">
+                                <span>✉️</span><span>ইমেইল পাঠান</span>
+                            </a>
+                            <button type="button" id="copySupportEmailBtn" class="kid-btn w-full py-2 rounded-2xl bg-slate-100 border-2 border-slate-300 text-slate-800 font-bold text-sm">
+                                📋 ইমেইল আইডি কপি করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            function copyToClipboardSafe(txt, label) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = txt;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    ta.setSelectionRange(0, 99999);
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showBannerToast(`${label} কপি করা হয়েছে ✅ (${txt})`);
+                } catch (e) {
+                    showBannerToast(`${label}: ${txt}`);
+                }
+            }
+
+            document.getElementById('copySupportPhoneBtn').addEventListener('click', () => copyToClipboardSafe(supportPhone, 'ফোন নম্বর'));
+            document.getElementById('copySupportEmailBtn').addEventListener('click', () => copyToClipboardSafe(supportEmail, 'ইমেইল আইডি'));
+            speakBengaliSingle('কাস্টমার কেয়ার ও সহায়তা কেন্দ্র। যেকোনো প্রয়োজনে আমাদের ফোন নম্বর বা ইমেইলে যোগাযোগ করুন।');
+        }
+
+        /* ==========================================================================
+           17. CONFETTI & PROFILE MODAL HANDLERS
+           ========================================================================== */
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#FF5252', '#FFD740', '#40C4FF', '#69F0AE', '#E040FB', '#FF6E40'];
+            const pieces = Array.from({ length: 50 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 6 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vx: Math.random() * 4 - 2,
+                vy: Math.random() * 4 + 3,
+                angle: Math.random() * 360
+            }));
+            let frame = 0;
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.angle += 5;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+                    ctx.restore();
+                });
+                if (++frame < 70) requestAnimationFrame(step);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            step();
+        }
+
+        function openProfileModal(allowClose = false) {
+            const modal = document.getElementById('profileOnboardingModal');
+            const closeBtn = document.getElementById('closeOnboardingBtn');
+            document.getElementById('inputStudentName').value = studentName || '';
+            document.getElementById('inputFatherName').value = fatherName || '';
+            document.getElementById('onboardingErrorMsg').textContent = '';
+            if (allowClose) closeBtn.classList.remove('hidden');
+            else closeBtn.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profileOnboardingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveProfileForm() {
+            const sVal = document.getElementById('inputStudentName').value.trim();
+            const fVal = document.getElementById('inputFatherName').value.trim();
+            const errEl = document.getElementById('onboardingErrorMsg');
+
+            if (!sVal || !fVal) {
+                errEl.textContent = 'দয়া করে ছাত্র/ছাত্রীর নাম এবং বাবার নাম লেখো (অথবা নিচে "পরে লিখবো" চাপো)!';
+                const card = document.getElementById('onboardingCard');
+                card.classList.add('shake-anim');
+                setTimeout(() => card.classList.remove('shake-anim'), 400);
+                return;
+            }
+
+            studentName = sVal;
+            fatherName = fVal;
+            profileDismissed = true;
+            saveAppState();
+            updateHeaderUI();
+            closeProfileModal();
+            renderActiveView();
+
+            warmUpAudioAndVoice();
+            playSuccessChime();
+            launchConfetti();
+            speakBengaliSingle(`স্বাগতম ${studentName}! এসো আমরা পড়াশোনা শুরু করি`);
+        }
+
+        /* ==========================================================================
+           18. APP BOOTSTRAP & GLOBAL EVENT LISTENERS
+           ========================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHeaderUI();
+            updateMusicBtnUI();
+            renderActiveView();
+
+            document.getElementById('brandHomeBtn').addEventListener('click', () => navigateTo('home'));
+            document.getElementById('profileEditBtn').addEventListener('click', () => openProfileModal(true));
+            document.getElementById('starBadgeContainer').addEventListener('click', () => navigateTo('shop'));
+            document.getElementById('musicToggleBtn').addEventListener('click', toggleBgm);
+            document.getElementById('voiceTestBtn').addEventListener('click', runVoiceTest);
+            document.getElementById('soundToggleBtn').addEventListener('click', toggleMasterSound);
+            document.getElementById('footerSupportBtn').addEventListener('click', () => navigateTo('support'));
+
+            document.getElementById('topNavTabs').addEventListener('click', (e) => {
+                const tab = e.target.closest('.nav-tab');
+                if (tab && tab.dataset.tab) navigateTo(tab.dataset.tab);
+            });
+
+            document.getElementById('spotlightCloseBtn').addEventListener('click', closeSpotlightModal);
+            document.getElementById('spotlightModal').addEventListener('click', (e) => {
+                if (e.target.id === 'spotlightModal') closeSpotlightModal();
+            });
+
+            const fsOverlay = document.getElementById('fullscreenFlashcard');
+            document.getElementById('fsCloseBtn').addEventListener('click', closeFlashcard);
+            document.getElementById('fsPrevBtn').addEventListener('click', () => stepFlashcard(-1));
+            document.getElementById('fsNextBtn').addEventListener('click', () => stepFlashcard(1));
+            fsOverlay.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length === 1) fsState.touchStartX = e.touches[0].clientX;
+            }, { passive: true });
+            fsOverlay.addEventListener('touchend', (e) => {
+                if (!fsState.isOpen || !e.changedTouches || e.changedTouches.length !== 1) return;
+                const dx = e.changedTouches[0].clientX - fsState.touchStartX;
+                if (Math.abs(dx) > 55) stepFlashcard(dx < 0 ? 1 : -1);
+            }, { passive: true });
+
+            document.getElementById('submitProfileBtn').addEventListener('click', saveProfileForm);
+            document.getElementById('skipProfileBtn').addEventListener('click', () => {
+                profileDismissed = true;
+                if (!studentName) studentName = 'সোনামণি';
+                if (!fatherName) fatherName = 'অভিভাবক';
+                saveAppState();
+                updateHeaderUI();
+                closeProfileModal();
+                renderActiveView();
+                warmUpAudioAndVoice();
+                speakBengaliSingle('স্বাগতম! এসো আমরা পড়াশোনা করি');
+            });
+            document.getElementById('closeOnboardingBtn').addEventListener('click', closeProfileModal);
+
+            document.addEventListener('keydown', (e) => {
+                if (!fsState.isOpen) return;
+                if (e.key === 'ArrowRight') { e.preventDefault(); stepFlashcard(1); }
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); stepFlashcard(-1); }
+                else if (e.key === 'Escape') { e.preventDefault(); closeFlashcard(); }
+            });
+
+            document.addEventListener('touchstart', warmUpAudioAndVoice, { once: true, passive: true });
+            document.addEventListener('click', warmUpAudioAndVoice, { once: true });
+
+            window.addEventListener('resize', () => {
+                if (currentSection === 'drawing') setupCanvas();
+                if (currentSection === 'cartoons' && activeCartoonId) resizeCartoonCanvas();
+            });
+
+            if ((!studentName || !fatherName) && !profileDismissed) {
+                openProfileModal(false);
+            }
+        });
+    </script>
+</body>
+</html>
